@@ -1,0 +1,38 @@
+[2026-04-27 23:33:06] [MASTER] ======================================================================
+[2026-04-27 23:33:06] [MASTER] CYBERNETIC MASTER — AUTONOMOUS SELF-CORRECTING TRAINING LOOP
+[2026-04-27 23:33:06] [MASTER]   Target: 30 years survival
+[2026-04-27 23:33:06] [MASTER]   Stall Detection: 25 minutes
+[2026-04-27 23:33:06] [MASTER]   Scripts Dir: G:\Meine Ablage\Oekolopoly_Project\scripts
+[2026-04-27 23:33:06] [MASTER] ======================================================================
+[2026-04-27 23:33:06] [MASTER] Agents active: OBSERVER | ANALYST | WRITER | TRAINER | RESTARTER
+[2026-04-27 23:33:06] [MASTER] ======================================================================
+[2026-04-27 23:33:06] [ANALYST] ANALYST: Diagnosing failure at Year 11, Cycle 0...
+[2026-04-27 23:33:06] [ANALYST] ANALYST: Diagnosis: EDUCATION STALL — Agent surviving short-term but not reaching the Education Unlock. Massively increase education incentive.
+[2026-04-27 23:33:06] [ANALYST] ANALYST: Prescription: {
+  "base_reward": 1.0,
+  "edu_goal": 21,
+  "edu_pre_bonus_divisor": 5.0,
+  "edu_unlock_bonus": 300.0,
+  "enlightenment_bonus": 20.0,
+  "pop_growth_threshold": 15,
+  "pop_growth_penalty": 15.0,
+  "tolerance_divisor": 8.0,
+  "population_threshold": 35,
+  "population_penalty": 5.0,
+  "balance_low": 10,
+  "balance_high": 22,
+  "balance_bonus": 2.0,
+  "collapse_threshold": 5,
+  "collapse_penalty": 20.0,
+  "overheat_threshold": 25,
+  "overheat_penalty": 4.0,
+  "survival_exp_start": 15,
+  "death_penalty_base": 150,
+  "death_penalty_per_year": 15,
+  "victory_bonus": 5000.0
+}
+[2026-04-27 23:33:06] [WRITER] WRITER: Rewriting reward function with Cycle 0 parameters...
+[2026-04-27 23:33:06] [WRITER] WRITER: Reward function successfully rewritten. Cycle 0 params applied.
+[2026-04-27 23:33:06] [RESTARTER] RESTARTER: New trainer started (PID: 45552)
+[2026-04-27 23:38:06] [OBSERVER] OBSERVER: Best=11yr | NewRecords=7 | Cycle=0
+[2026-04-27 23:38:06] [OBSERVER] OBSERVER: Stall timer: 0.0 / 25 min

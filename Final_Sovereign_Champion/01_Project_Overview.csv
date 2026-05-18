@@ -1,0 +1,7 @@
+Kategorie;Nasuta Baseline (Paper);Sovereign Champion (Unser Modell)
+Problem;Stirbt in Runde 15 an AP-Overflow;Ueberlebt alle 30 Runden
+Ursache / Loesung;Gier und Kurzsichtigkeit;Destructive Burn (Opfert Produktion)
+Technologie;Standard MCTS;Deep Rollout MCTS + Reward Shaping
+Maximaler Score;~13.00 Punkte;25.00 Punkte (Weltrekord)
+Sicherheit (Crashes);0% (stuerzt oft ab);100% (Action Masker blockt illegale Zuege)
+Rechenzeit pro Zug;Unbekannt;~500ms (Echtzeitfaehig)

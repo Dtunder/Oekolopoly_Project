@@ -1,0 +1,71 @@
+--- SWARM GRAND ORCHESTRATOR ACTIVE ---
+Waiting for Phase 1 (Ultimate Champion) to finish...
+Still waiting for Phase 1... (5 minutes elapsed)
+Still waiting for Phase 1... (10 minutes elapsed)
+Still waiting for Phase 1... (15 minutes elapsed)
+Still waiting for Phase 1... (20 minutes elapsed)
+Still waiting for Phase 1... (25 minutes elapsed)
+Still waiting for Phase 1... (30 minutes elapsed)
+Still waiting for Phase 1... (35 minutes elapsed)
+Still waiting for Phase 1... (40 minutes elapsed)
+Still waiting for Phase 1... (45 minutes elapsed)
+Still waiting for Phase 1... (50 minutes elapsed)
+Still waiting for Phase 1... (55 minutes elapsed)
+Still waiting for Phase 1... (60 minutes elapsed)
+Still waiting for Phase 1... (65 minutes elapsed)
+Still waiting for Phase 1... (70 minutes elapsed)
+Still waiting for Phase 1... (75 minutes elapsed)
+Still waiting for Phase 1... (80 minutes elapsed)
+Still waiting for Phase 1... (85 minutes elapsed)
+Still waiting for Phase 1... (90 minutes elapsed)
+Still waiting for Phase 1... (95 minutes elapsed)
+Still waiting for Phase 1... (100 minutes elapsed)
+Still waiting for Phase 1... (105 minutes elapsed)
+Still waiting for Phase 1... (110 minutes elapsed)
+Still waiting for Phase 1... (115 minutes elapsed)
+Still waiting for Phase 1... (120 minutes elapsed)
+Still waiting for Phase 1... (125 minutes elapsed)
+Still waiting for Phase 1... (130 minutes elapsed)
+Still waiting for Phase 1... (135 minutes elapsed)
+Still waiting for Phase 1... (140 minutes elapsed)
+Still waiting for Phase 1... (145 minutes elapsed)
+Still waiting for Phase 1... (150 minutes elapsed)
+Still waiting for Phase 1... (155 minutes elapsed)
+Still waiting for Phase 1... (160 minutes elapsed)
+Still waiting for Phase 1... (165 minutes elapsed)
+Still waiting for Phase 1... (170 minutes elapsed)
+Still waiting for Phase 1... (175 minutes elapsed)
+Still waiting for Phase 1... (180 minutes elapsed)
+Still waiting for Phase 1... (185 minutes elapsed)
+Still waiting for Phase 1... (190 minutes elapsed)
+Still waiting for Phase 1... (195 minutes elapsed)
+Still waiting for Phase 1... (200 minutes elapsed)
+Still waiting for Phase 1... (205 minutes elapsed)
+Still waiting for Phase 1... (210 minutes elapsed)
+Still waiting for Phase 1... (215 minutes elapsed)
+Still waiting for Phase 1... (220 minutes elapsed)
+Still waiting for Phase 1... (225 minutes elapsed)
+Still waiting for Phase 1... (230 minutes elapsed)
+Still waiting for Phase 1... (235 minutes elapsed)
+Still waiting for Phase 1... (240 minutes elapsed)
+Still waiting for Phase 1... (245 minutes elapsed)
+Still waiting for Phase 1... (250 minutes elapsed)
+Still waiting for Phase 1... (255 minutes elapsed)
+Phase 1 model detected! Starting Phase 2 (Chaos Gauntlet)...
+
+>>> EXECUTING: G:\Meine Ablage\Oekolopoly_Project\scripts\phase2_chaos_gauntlet.py
+SUCCESS: G:\Meine Ablage\Oekolopoly_Project\scripts\phase2_chaos_gauntlet.py completed.
+Phase 2 Complete. Starting Phase 3A (Data Collection)...
+
+>>> EXECUTING: G:\Meine Ablage\Oekolopoly_Project\scripts\phase3a_collect_trajectories.py
+SUCCESS: G:\Meine Ablage\Oekolopoly_Project\scripts\phase3a_collect_trajectories.py completed.
+Phase 3A Complete. Starting Phase 3B (Transformer Training)...
+
+>>> EXECUTING: G:\Meine Ablage\Oekolopoly_Project\scripts\phase3b_train_transformer.py
+SUCCESS: G:\Meine Ablage\Oekolopoly_Project\scripts\phase3b_train_transformer.py completed.
+
+--- SESSION 1 COMPLETE: PHASES 1, 2, AND 3 FINISHED. ---
+The Phase 4 God-Brain and Phase 5 XAI will be run in your next session.
+Results are in: G:\Meine Ablage\Oekolopoly_Project\results\
+--- SWARM GRAND ORCHESTRATOR ACTIVE ---
+Waiting for Phase 1 (Ultimate Champion) to finish...

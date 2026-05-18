@@ -1,0 +1,2 @@
+GLOBAL SOTA CONFIGURATION FOUND:
+{'arch_type': 'Recurrent', 'learning_rate': 0.00015613421219710114, 'lstm_hidden_size': 128, 'n_lstm_layers': 2}

@@ -1,0 +1,8 @@
+Klon;Fokus;Technologie;Geloestes Problem;Wissenschaftlicher Beweis;Status
+Klon 1 (Deep Rollout);Planung (Voraussicht);Tiefe 15;Kurzsichtigkeit;Ablation: Planung ohne Lernen = 0% Ueberleben;FERTIG
+Klon 2 (Reward Shaper);Lernen (Motivation);Penalty (-50k Tod);Gier (Punkte > Leben);Ablation: Lernen ohne Planung;TRAINING
+Klon 3 (Action Masking);Planung (Sicherheit);Filter-Maske;Illegale Zuege (Crash);10.000 Episoden Crash-Test (0%);FAST FERTIG
+Klon 4 (HyperTuner);Planung (Parameter);Optuna;Suboptimale Grenzen;Visualisierung (Importance & History);FERTIG (Graphen da)
+Klon 5 (Curriculum);Lernen (Effizienz);Backwards Learning;Zu wenig Endspiel-Erfahrung;Baseline-Vergleich (Curriculum vs Std);TRAINING
+Klon 6 (Ensemble);Lernen (Stabilitaet);Median Voting;Neuronale Halluzinationen;Varianz-Vergleich (1 vs 3 Netze);TRAINING
+Klon 7 (Pure XAI);Validierung (Beweis);Narrative Logger;Blackbox (Warum Burn?);Menschenlesbares Text-Narrativ;BUGFIXING

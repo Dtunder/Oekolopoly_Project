@@ -1,0 +1,185 @@
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+[Stage 10yr] NEW RECORD: 1 years at step 1
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+[Stage 10yr] NEW RECORD: 3 years at step 3
+[Stage 10yr] NEW RECORD: 4 years at step 15
+[Stage 10yr] NEW RECORD: 5 years at step 574
+[Stage 10yr] NEW RECORD: 6 years at step 766
+[Stage 10yr] NEW RECORD: 7 years at step 1242
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+[Stage 10yr] NEW RECORD: 4 years at step 4
+[Stage 10yr] NEW RECORD: 5 years at step 36
+[Stage 10yr] NEW RECORD: 6 years at step 9053
+[Stage 10yr] NEW RECORD: 7 years at step 29556
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+[Stage 10yr] NEW RECORD: 3 years at step 3
+[Stage 10yr] NEW RECORD: 4 years at step 8
+[Stage 10yr] NEW RECORD: 5 years at step 15
+[Stage 10yr] NEW RECORD: 6 years at step 2254
+[Stage 10yr] NEW RECORD: 7 years at step 8945
+[Stage 10yr] NEW RECORD: 8 years at step 156552
+[Stage 10yr] NEW RECORD: 9 years at step 365585
+=== STAGE 1 END: best=9yr ===
+
+=== STAGE 2 START: target=20yr, max_steps=700000 ===
+[Stage 20yr] NEW RECORD: 3 years at step 500227
+[Stage 20yr] NEW RECORD: 5 years at step 500238
+[Stage 20yr] NEW RECORD: 6 years at step 500312
+[Stage 20yr] NEW RECORD: 7 years at step 513198
+[Stage 20yr] NEW RECORD: 11 years at step 515951
+
+
+====== CURRICULUM TRAINING START ======
+
+=== STAGE 1 START: target=10yr, max_steps=500000 ===
+[Stage 10yr] NEW RECORD: 3 years at step 3
+[Stage 10yr] NEW RECORD: 4 years at step 7
+[Stage 10yr] NEW RECORD: 5 years at step 38
+[Stage 10yr] NEW RECORD: 6 years at step 260
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 2 RESUME: target=20yr ===
+[Stage 20yr] NEW RECORD: 4 years at step 950228
+[Stage 20yr] NEW RECORD: 5 years at step 950261
+[Stage 20yr] NEW RECORD: 6 years at step 950318
+[Stage 20yr] NEW RECORD: 7 years at step 951225
+[Stage 20yr] NEW RECORD: 8 years at step 996714
+[Stage 20yr] NEW RECORD: 9 years at step 1210847
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 2 RESUME: target=20yr ===
+[Stage 20yr] NEW RECORD: 2 years at step 1250226
+[Stage 20yr] NEW RECORD: 3 years at step 1250230
+[Stage 20yr] NEW RECORD: 4 years at step 1250241
+[Stage 20yr] NEW RECORD: 5 years at step 1250288
+[Stage 20yr] NEW RECORD: 6 years at step 1250400
+[Stage 20yr] NEW RECORD: 7 years at step 1252713
+[Stage 20yr] NEW RECORD: 8 years at step 1256095
+[Stage 20yr] NEW RECORD: 9 years at step 1337501
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 2 RESUME: target=20yr ===
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 2 RESUME: target=20yr ===
+[Stage 20yr] NEW RECORD: 2 years at step 1800226
+[Stage 20yr] NEW RECORD: 3 years at step 1800230
+[Stage 20yr] NEW RECORD: 4 years at step 1800234
+[Stage 20yr] NEW RECORD: 5 years at step 1800268
+[Stage 20yr] NEW RECORD: 6 years at step 1800678
+[Stage 20yr] NEW RECORD: 7 years at step 1801109
+[Stage 20yr] NEW RECORD: 8 years at step 1808752
+[Stage 20yr] NEW RECORD: 9 years at step 1940380
+=== STAGE 2 END: best=9yr ===
+
+=== STAGE 3 START: target=30yr ===
+[Stage 30yr] NEW RECORD: 1 years at step 2800673
+[Stage 30yr] NEW RECORD: 4 years at step 2800677
+[Stage 30yr] NEW RECORD: 5 years at step 2800731
+[Stage 30yr] NEW RECORD: 6 years at step 2805410
+[Stage 30yr] NEW RECORD: 8 years at step 2821564
+[Stage 30yr] NEW RECORD: 9 years at step 3485600
+=== STAGE 3 END: best=9yr ===
+====== CURRICULUM TRAINING END ======
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 1 START: target=10yr ===
+[Stage 10yr] NEW RECORD: 3 years at step 3
+[Stage 10yr] NEW RECORD: 4 years at step 7
+[Stage 10yr] NEW RECORD: 5 years at step 12
+[Stage 10yr] NEW RECORD: 6 years at step 323
+[Stage 10yr] NEW RECORD: 7 years at step 4339
+[Stage 10yr] NEW RECORD: 8 years at step 26172
+[Stage 10yr] NEW RECORD: 11 years at step 80302
+[Stage 10yr] *** TARGET REACHED: 11 years! ***
+=== STAGE 1 END: best=11yr ===
+
+=== STAGE 2 START: target=20yr ===
+[Stage 20yr] NEW RECORD: 3 years at step 80305
+[Stage 20yr] NEW RECORD: 4 years at step 80312
+[Stage 20yr] NEW RECORD: 5 years at step 80426
+[Stage 20yr] NEW RECORD: 6 years at step 80461
+[Stage 20yr] NEW RECORD: 7 years at step 85544
+[Stage 20yr] NEW RECORD: 8 years at step 104186
+[Stage 20yr] NEW RECORD: 9 years at step 132013
+[Stage 20yr] NEW RECORD: 11 years at step 253648
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 2 RESUME: target=20yr ===
+[Stage 20yr] NEW RECORD: 4 years at step 780306
+[Stage 20yr] NEW RECORD: 5 years at step 780314
+[Stage 20yr] NEW RECORD: 6 years at step 780334
+[Stage 20yr] NEW RECORD: 9 years at step 780654
+[Stage 20yr] NEW RECORD: 13 years at step 787839
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 2 RESUME: target=20yr ===
+[Stage 20yr] NEW RECORD: 4 years at step 780306 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 20yr] NEW RECORD: 5 years at step 780311 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 20yr] NEW RECORD: 6 years at step 780321 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 20yr] NEW RECORD: 8 years at step 780602 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 20yr] NEW RECORD: 9 years at step 800848 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 20yr] NEW RECORD: 13 years at step 807484 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 20yr] NEW RECORD: 14 years at step 1000630 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 20yr] NEW RECORD: 15 years at step 1553930 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+
+
+====== CURRICULUM TRAINING RESUMED ======
+
+=== STAGE 3 START: target=30yr ===
+[Stage 30yr] NEW RECORD: 3 years at step 1780753 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 4 years at step 1780760 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 5 years at step 1780765 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 6 years at step 1780866 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 7 years at step 1781180 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 9 years at step 1786710 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 11 years at step 1810940 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 12 years at step 1959034 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+[Stage 30yr] NEW RECORD: 14 years at step 2373524 | S:1 P:12 E:4 Q:10 Pg:20 Env:13 Pop:21 Pol:0
+=== STAGE 3 END: best=14yr ===
+====== CURRICULUM TRAINING END ======

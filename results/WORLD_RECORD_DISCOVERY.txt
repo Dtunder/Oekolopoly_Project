@@ -1,0 +1,4 @@
+SUPREME GOD-BRAIN MCTS v2 WORLD RECORD RESULTS
+Best Survival: 7 years
+Average Survival: 7.0 years
+All Results: [np.int64(7), np.int64(7), np.int64(7), np.int64(7), np.int64(7)]

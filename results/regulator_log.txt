@@ -1,0 +1,39 @@
+[REGULATOR START FRESH]
+[REGULATOR 07:51:52] ============================================================
+[REGULATOR 07:51:52] AUTO REGULATOR — STARTING
+[REGULATOR 07:51:52]   Target         : 30 years survived
+[REGULATOR 07:51:52]   Check interval : 5 minutes
+[REGULATOR 07:51:52]   Stall threshold: 20 minutes without new record
+[REGULATOR 07:51:52]   Escalation levels available: 4
+[REGULATOR 07:51:52] ============================================================
+[REGULATOR 07:51:52] Training started (PID: 21960)
+[REGULATOR 07:52:09] ============================================================
+[REGULATOR 07:52:09] AUTO REGULATOR — STARTING
+[REGULATOR 07:52:09]   Target         : 30 years survived
+[REGULATOR 07:52:09]   Check interval : 5 minutes
+[REGULATOR 07:52:09]   Stall threshold: 20 minutes without new record
+[REGULATOR 07:52:09]   Escalation levels available: 4
+[REGULATOR 07:52:09] ============================================================
+[REGULATOR 07:52:09] Training started (PID: 35520)
+[REGULATOR 07:57:09] Status | Best: 11 yrs | New records this run: 4 | Escalation: 3/3
+[REGULATOR 07:57:09] Progress! 4 new records detected. Best so far: 11 years.
+[REGULATOR 07:57:09]    Time since last new record: 0.0 / 20 minutes
+[REGULATOR 08:28:06] Status | Best: 11 yrs | New records this run: 4 | Escalation: 3/3
+[REGULATOR 08:28:06] STALL detected (31 min without new record)!
+[REGULATOR 08:28:06] ESCALATING to level 3...
+[REGULATOR 08:28:06] Terminating training process (PID: 35520)...
+[REGULATOR 08:28:09] Training process killed.
+[REGULATOR 08:28:09] --- Applied level 3: edu_reward=60.0, pop_penalty=20.0, pop_thresh=10, pop_pop_thresh=28
+[REGULATOR 08:28:09] Training started (PID: 9044)
+[REGULATOR 08:28:09] Maximum escalation level reached. Holding at max pressure.
+[REGULATOR 23:23:17] ============================================================
+[REGULATOR 23:23:17] AUTO REGULATOR — STARTING
+[REGULATOR 23:23:17]   Target         : 30 years survived
+[REGULATOR 23:23:17]   Check interval : 5 minutes
+[REGULATOR 23:23:17]   Stall threshold: 20 minutes without new record
+[REGULATOR 23:23:17]   Escalation levels available: 4
+[REGULATOR 23:23:17] ============================================================
+[REGULATOR 23:23:17] Training started (PID: 11496)
+[REGULATOR 23:28:17] Status | Best: 11 yrs | New records this run: 4 | Escalation: 0/3
+[REGULATOR 23:28:17] Progress! 4 new records detected. Best so far: 11 years.
+[REGULATOR 23:28:17]    Time since last new record: 0.0 / 20 minutes
