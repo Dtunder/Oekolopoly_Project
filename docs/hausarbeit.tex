@@ -215,11 +215,11 @@ Bedingung für die Stabilität dar.
 
 Das kybernetische Brettspiel Ökolopoly wurde von Frederic Vester entwickelt. Eine erste Version entwarf Vester im Jahr 1976 im Rahmen des UNESCO-Berichts „Ballungsgebiete in der Krise“. Im Jahr 1984 wurde Ökolopoly anschließend gemeinsam mit dem Otto Maier Verlag Ravensburg als sogenannter „Papiercomputer“ veröffentlicht (Vester, 1984). Es dient als didaktisches Werkzeug, um zentrale Eigenschaften kybernetischer Systeme (Vernetzung, Rückkopplung, nichtlineare Systemreaktionen) verständlich und spielerisch erfahrbar zu machen.
 
-Das Spiel simuliert ein vereinfachtes sozio-ökologisches Modell des fiktiven Staates \emph{Kybernetien}. Der Zustand des Staates wird durch acht vernetzte Lebensbereiche beschrieben: Sanierung ($S$), Produktion ($P$), Aufklärung ($A$), Lebensqualität ($Q$), Vermehrungsrate ($R_{\text{pop}}$), Umweltbelastung ($U$), Bevölkerung ($B_{\text{pop}}$) und Politik ($D$). Jeder Lebensbereich besitzt einen minimalen Grenzwert, einen Startwert sowie einen maximalen Grenzwert. Die spielende Person agiert als Regierung und beeinflusst das System durch die Allokation von Aktionspunkten (AP), die als systemische Währung dienen. Dabei können jedoch nicht alle acht Lebensbereiche direkt gesteuert werden; eine direkte Allokation von AP ist nur bei fünf Lebensbereichen (Sanierung, Produktion, Aufklärung, Lebensqualität und Politik) möglich. Dies zwingt dazu, indirekte Effekte und Rückkopplungen im System antizipativ zu berücksichtigen.
+Das Spiel simuliert ein vereinfachtes sozio-ökologisches Modell des fiktiven Staates \emph{Kybernetien}. Der Zustand des Staates wird durch acht vernetzte Lebensbereiche beschrieben: Sanierung ($S$), Produktion ($P$), Aufklärung ($A$), Lebensqualität ($q$), Vermehrungsrate ($R_{\text{pop}}$), Umweltbelastung ($U$), Bevölkerung ($B_{\text{pop}}$) und Politik ($p$). Jeder Lebensbereich besitzt einen minimalen Grenzwert, einen Startwert sowie einen maximalen Grenzwert. Die spielende Person agiert als Regierung und beeinflusst das System durch die Allokation von Aktionspunkten (AP), die als systemische Währung dienen. Dabei können jedoch nicht alle acht Lebensbereiche direkt gesteuert werden; eine direkte Allokation von AP ist nur bei fünf Lebensbereichen (Sanierung, Produktion, Aufklärung, Lebensqualität und Politik) möglich. Dies zwingt dazu, indirekte Effekte und Rückkopplungen im System antizipativ zu berücksichtigen.
 
 Die Wechselwirkungen zwischen den Lebensbereichen werden durch insgesamt 14 Übergangsfunktionen beschrieben. Diese stückweise linearen Funktionen legen fest, wie sich ein Lebensbereich in Abhängigkeit von einem anderen Bereich oder von seinem eigenen Zustand verändert. Im ursprünglichen Papiercomputer werden diese Übergangsfunktionen mithilfe von drehbaren Pappscheiben visualisiert, bei denen sich die Funktionswerte in ausgeschnittenen Feldern des Spielfelds ablesen lassen. Neben den Übergangsfunktionen enthält das Spiel vier Ertragsfunktionen, welche am Ende jeder Runde bestimmen, wie viele Aktionspunkte für die nächste Runde generiert werden. Die AP-Generierung ist dabei direkt an die Variablen Produktion und Bevölkerung gekoppelt.
 
-Das Spiel wird rundenbasiert gespielt (Verteilung der AP, Berechnung der Systemreaktion über die Übergangsfunktionen, Bestimmung der AP der Folgerunde mittels Ertragsfunktionen). Das Spielziel besteht darin, über einen Zeithorizont von 30 Runden ein stabiles Fließgleichgewicht mit möglichst hoher Lebensqualität aufrechtzuerhalten. Das Spiel endet vorzeitig negativ, wenn Lebensbereiche ihre minimalen oder maximalen Grenzwerte verletzen (z.\,B. extremer Smog oder ein politischer Zusammenbruch bei $D < -10$). Ein vorzeitiges positives Ende tritt ein, wenn der maximale Politikwert erreicht wird und damit eine neue Gesellschaftsform entsteht. In der Grundversion enthält das Spiel zudem stochastische Aktionskarten; in der vorliegenden Arbeit wird jedoch auf diese verzichtet, um den Spielverlauf deterministisch zu halten und Systemreaktionen eindeutig analysieren zu können.
+Das Spiel wird rundenbasiert gespielt (Verteilung der AP, Berechnung der Systemreaktion über die Übergangsfunktionen, Bestimmung der AP der Folgerunde mittels Ertragsfunktionen). Das Spielziel besteht darin, über einen Zeithorizont von 30 Runden ein stabiles Fließgleichgewicht mit möglichst hoher Lebensqualität aufrechtzuerhalten. Das Spiel endet vorzeitig negativ, wenn Lebensbereiche ihre minimalen oder maximalen Grenzwerte verletzen (z.\,B. extremer Smog oder ein politischer Zusammenbruch bei $p < -10$). Ein vorzeitiges positives Ende tritt ein, wenn der maximale Politikwert erreicht wird und damit eine neue Gesellschaftsform entsteht. In der Grundversion enthält das Spiel zudem stochastische Aktionskarten; in der vorliegenden Arbeit wird jedoch auf diese verzichtet, um den Spielverlauf deterministisch zu halten und Systemreaktionen eindeutig analysieren zu können.
 
 \subsection{Menschliche Baseline und das Success Paradoxon}
 
@@ -240,7 +240,7 @@ und die landwirtschaftliche Kapazität (Engelhardt et al., 2023). Die
 Produktion reicht nicht mehr aus, um den AP-Bedarf der Bevölkerung zu
 decken, was zu einem rasanten Abfall der Lebensqualität, einer
 Explosion der Umweltbelastung und schließlich zum Zusammenbruch der
-politischen Ordnung ($D < -10$) führt. Diese Schwellenwerte sind dem
+politischen Ordnung ($p < -10$) führt. Diese Schwellenwerte sind dem
 Simulationsmodell von Engelhardt et al. (2023) entnommen; die
 konkrete Einordnung als typisches Scheitermuster ist eine eigene
 Beobachtung auf Basis der in dieser Arbeit durchgeführten
@@ -469,7 +469,7 @@ s_{t+1} = g(s_t, a_t)
 
 Hierbei bezeichnet $s_t \in \mathcal{S}$ den konkreten Systemzustand
 zum Zeitpunkt $t$ (kleingeschrieben, analog zur späteren Verwendung
-in $\pi_\theta(a|s)$, $V_\phi(s)$ und $R(s,a)$ in Abschnitt~3.3),
+in $\pi_\theta(a_t|s_t)$, $V_\phi(s_t)$ und $R(s_t,a_t)$ in Abschnitt~3.3),
 während die kalligrafische Schreibweise $\mathcal{S}$ ausschließlich
 für den Zustandsraum selbst reserviert bleibt.
 
@@ -481,25 +481,21 @@ der Bestimmung des Systemstabilitäts-Scores (Balance $B$), dessen
 sensitivitätsanalytische Grundlagen sich auf das Sensitivitätsmodell
 von Vester (2002) zurückführen lassen. Nach
 Vesters Originalformel berechnet sich die Balance $B$ aus dem
-Politik-Wert $p$, der normierten Lebensqualität $N(Q)$ und der
-erreichten Rundenzahl $r$ (die Normierungsfunktion $N$ wird hier bewusst
-nicht mit $D$ bezeichnet, um Verwechslung mit der gleichnamigen
-Zustandsvariable Politik $D$ aus Abschnitt~2.1 zu vermeiden; aus
-demselben Grund wird der Politik-Wert der Balance-Formel hier mit $p$
-statt mit $D$ notiert):
+Politik-Wert $p$, dem Ertrag der Lebensqualität $D(q)$ und der
+erreichten Rundenzahl $r$:
 
 \[
-B = \frac{10 \cdot \left[p + 3 \cdot N(Q)\right]}{r + 3}
+B = \frac{10 \cdot \left[p + 3 \cdot D(q)\right]}{r + 3}
 \]
 
 Da die Rundenzahl $r$ im Nenner steht, führt ein längeres Überleben
 (großes $r$) bei sonst gleichbleibendem Zähler systemisch zu einer
 sinkenden Balance. Für den vollständigen Zeithorizont $r = 30$
 ergibt sich der Nenner $r+3=33$. Da nach Vester (1984) der
-Politik-Wert $p$ Werte von $0$ bis $10$ und der normierte
-Lebensqualitätswert $N(Q)$ Werte von $0$ bis $14$ annimmt,
+Politik-Wert $p$ Werte von $0$ bis $10$ und der Ertrag der
+Lebensqualität $D(q)$ Werte von $0$ bis $14$ annimmt,
 berechnet sich das mathematisch maximal erreichbare Optimum zu
-$p_{\max} + 3 \cdot N_{\max} = 10 + 42 = 52$, also
+$p_{\max} + 3 \cdot D_{\max} = 10 + 42 = 52$, also
 $B_{\max} = \frac{520}{33} \approx 15{,}7576$. Es ergibt sich
 folgender paradoxer Trend: Bei konstant hohem Zähler sinkt $B$
 mit wachsendem $r$ monoton -- längeres Überleben senkt den Score.
@@ -513,7 +509,7 @@ ungünstiger Ratenverzögerungen zu entgehen.
 
 \textbf{Die EVO-13-Lösung: Marathon-Bonus.} Zur Behebung dieses
 Paradoxons wird in EVO 13 eine modifizierte Belohnungsfunktion
-(Reward Shaping) implementiert. Die Reward-Zuweisung $R(s, a)$ wird
+(Reward Shaping) implementiert. Die Reward-Zuweisung $R(s_t, a_t)$ wird
 um einen diskreten, stufenförmigen Marathon-Bonus erweitert, der
 ausschließlich bei Erreichen des maximalen Zeithorizonts ($t = 30$)
 aktiv wird ($t$ bezeichnet hier den MDP-Zeitschritt aus
@@ -521,7 +517,7 @@ Abschnitt~3.1; am Episodenende entspricht er der oben verwendeten
 finalen Rundenzahl $r$ der Balance-Formel):
 
 \[
-R_{\text{mod}}(s, a) = R_{\text{standard}}(s, a) + \mathbb{I}(t = 30) \cdot (50 + 5 \cdot B)
+R_{\text{mod}}(s_t, a_t) = R_{\text{standard}}(s_t, a_t) + \mathbb{I}(t = 30) \cdot (50 + 5 \cdot B)
 \]
 
 Hierbei ist $\mathbb{I}$ die Indikatorfunktion. Dieser
@@ -577,7 +573,7 @@ der auf dem Proximal Policy Optimization (PPO) Algorithmus basiert.
 Um die nicht-Markovschen Eigenschaften des Systems zu beherrschen,
 wird eine rekurrente Schicht (Long Short-Term Memory, LSTM)
 integriert. Das Netzwerk fungiert als heuristische Policy-Funktion
-$\pi_\theta(a|s)$ und als Value-Funktion $V_\phi(s)$ zur
+$\pi_\theta(a_t|s_t)$ und als Value-Funktion $V_\phi(s_t)$ zur
 Zustandsbewertung.
 
 \textbf{Schicht 2: Reaktive Absicherung (Sovereign Guardian /
@@ -682,7 +678,7 @@ Zufallsereignisse im Spielregelwerk selbst.
 Hierbei wird die \emph{Überlebensrate} formal definiert als der Anteil
 der Simulationsläufe, die den maximalen Zeithorizont von $t = 30$ Runden
 ohne vorzeitigen Systemkollaps (definiert durch das Absinken der
-Politikvariable unter den kritischen Schwellenwert $D < -10$ oder
+Politikvariable unter den kritischen Schwellenwert $p < -10$ oder
 Verletzung sonstiger physischer Spielgrenzen) vollständig abschließen.
 Die empirische Überlebensrate liegt über alle 31 getesteten
 Umgebungen hinweg bei exakt 100\,\%.
@@ -722,7 +718,7 @@ die Umweltbelastung gezielt kontrolliert gedrosselt wird
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{oekolopoly_trajectory_subplots.png}
-\caption{Verlauf der Systemvariablen über 30 Runden, aufgeteilt nach Subsystemen: (A) Sanierung, Aufklärung/Bildung und Lebensqualität $Q$, (B) Produktion, Umweltbelastung $U$ und Politik, (C) Bevölkerung $B_{\text{pop}}$ und Vermehrungsrate.}
+\caption{Verlauf der Systemvariablen über 30 Runden, aufgeteilt nach Subsystemen: (A) Sanierung, Aufklärung/Bildung und Lebensqualität $q$, (B) Produktion, Umweltbelastung $U$ und Politik, (C) Bevölkerung $B_{\text{pop}}$ und Vermehrungsrate.}
 \label{fig:subplots}
 \end{figure}
 
