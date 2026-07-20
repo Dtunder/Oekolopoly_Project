@@ -704,7 +704,7 @@ Peak-Checkpoints zeigen, dass das System bei entsprechender
 Checkpoint-Wahl das mathematische Maximum von $B = 15{,}7576$
 erreicht, ohne die Überlebensgarantie zu verlieren.
 
-\subsection{Phasenraumanalyse und Trajektorien}
+\subsection{Phasenraumanalyse, Trajektorien und Explainable AI (XAI)}
 
 Die zeitliche Entwicklung der Systemvariablen veranschaulicht die
 Leistungsfähigkeit der Shielding-Methodik. Ohne Sicherheitsinterventionsschicht
@@ -758,6 +758,8 @@ MCTS-Suche und des reaktiven Wächters unterstreicht.
 \caption{Phasenraum-Attraktor der Bevölkerung im Verhältnis zur Umweltbelastung. Dargestellt ist der Übergang vom instabilen Startzustand zu einem stabilen, geschlossenen Grenzzyklus.}
 \label{fig:phase}
 \end{figure}
+
+Zur Erhöhung der Nachvollziehbarkeit der Systementscheidungen (Explainable AI, XAI) können die punktuellen Eingriffe des \emph{Sovereign Guardians} direkt in den Trajektorien und im Phasenraum verortet werden. Die Intervention \emph{Black Sky Shield} greift genau dann ein, wenn sich das System den in Abbildung~\ref{fig:phase} gezeigten kritischen Grenzen nähert (z.B. bei niedriger Umweltbelastung). In diesen Momenten überschreibt der Guardian die Entscheidungen des PPO-Netzwerks durch harte Rettungsaktionen, um den Systemkollaps abzuwenden und die Trajektorie zurück in den sicheren Grenzzyklus zu zwingen. Parallel dazu veranschaulicht Abbildung~\ref{fig:allocation} die Wirkung der Intervention \emph{Alchemist Burn}: Anstatt überschüssige Aktionspunkte ungenutzt verfallen zu lassen oder durch Überinvestition in Lebensqualität einen schädlichen Bevölkerungsschock (Success Paradox) zu provozieren, leitet diese Regel überschüssige Kapazitäten (AP-Overflow) gezielt in unkritische, puffernde Bereiche wie die Aufklärung und Bildung um, wodurch das Fließgleichgewicht aufrechterhalten bleibt.
 
 \subsection{Sensitivitätsanalyse der Systemschwellenwerte}
 
@@ -840,13 +842,13 @@ variierende Zufallsseeds und Schwellenwertkonfigurationen hinweg
 eine empirische Überlebensrate von 100\,\% bis Runde 30 bei einer
 Varianz von $\sigma^2 = 0{,}00$ in den erreichten Runden. Die dritte Forschungsfrage nach den erlernten
 kybernetischen Stabilisierungsstrategien wird schließlich durch die
-Phasenraum- und Trajektorienanalyse (Abschnitt 4.3) illustriert: Der
+Phasenraumanalyse, Trajektorien und Explainable AI (Abschnitt 4.3) illustriert: Der
 Agent stabilisiert das Fließgleichgewicht des Systems durch eine
 gezielte, zeitlich gestaffelte Aktionspunkt-Allokation -- von
 initialer Bildungsinvestition hin zu Sanierungs- und
 Lebensqualitätsmaßnahmen -- sowie durch das charakteristische
 Smog-Schild, das eine drohende Bevölkerungsexplosion durch
-kontrollierte Drosselung der Umweltbelastung abfängt. Insgesamt
+kontrollierte Drosselung der Umweltbelastung abfängt. Die ergänzende XAI-Analyse macht dabei explizit nachvollziehbar, wie \emph{Black Sky Shield} und \emph{Alchemist Burn} die neuronale Strategie an den Phasenraumgrenzen absichern. Insgesamt
 bestätigen die Ergebnisse damit, dass die dreischichtige
 Hybrid-Architektur EVO 13 die ersten drei der vier eingangs
 gestellten Forschungsfragen konsistent und empirisch belastbar
