@@ -1,0 +1,1212 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\usepackage{enumitem}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{setspace}
+\onehalfspacing
+
+\geometry{margin=2.5cm}
+\graphicspath{{../Final_Sovereign_Champion/}}
+
+\title{Wissenschaftliche Ausarbeitung: Entwurf und Evaluation eines
+dreischichtigen hybriden Reglers (EVO 13) zur Stabilisierung
+nicht-linearer, rückgekoppelter Ökosystem-Simulationen}
+\author{}
+\date{}
+
+\begin{document}
+
+% ============================================================
+% TITELBLATT -- nach offizieller Vorlage des Lehrstuhls WZL-IQS;
+% Platzhalter in eckigen Klammern vor Abgabe durch echte Daten ersetzen
+% ============================================================
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+
+Rheinisch-Westfälische Technische Hochschule Aachen\\
+Werkzeugmaschinenlabor, Lehrstuhl Intelligence in Quality Sensing\\
+Kybernetik für Ingenieure I\\
+Sommersemester 2026
+
+\vspace{3cm}
+
+{\Large\bfseries Entwurf und Evaluation eines dreischichtigen
+hybriden Reglers (EVO 13) zur Stabilisierung nicht-linearer,
+rückgekoppelter Ökosystem-Simulationen}\\[1cm]
+
+{\large Wissenschaftliche Hausarbeit zum kybernetischen Planspiel Ökolopoly}
+
+\vspace{3cm}
+
+\begin{flushleft}
+\begin{tabular}{ll}
+Verfasser:innen: & Jayswal, Shubham \quad ([MATRIKELNR]) \\
+                  & Winkler, Benno \quad ([MATRIKELNR]) \\
+                  & Shen, Siming \quad ([MATRIKELNR]) \\
+                  & Birkel, Dominik \quad ([MATRIKELNR]) \\[0.5cm]
+Prüfer:           & Dr. rer. nat. Frank Hees \\[0.5cm]
+Betreuer:in:      & Alexander Nasuta \\[0.5cm]
+\end{tabular}
+\end{flushleft}
+
+\vspace{1.5cm}
+Aachen, 24.07.2026
+
+\vfill
+\end{titlepage}
+
+% ============================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+Diese Arbeit beschreibt den Entwurf und die Validierung des hybriden
+Regelsystems EVO 13, das zur dauerhaften Stabilisierung des
+kybernetischen Ökosystem-Modells Ökolopoly entwickelt wurde. Während
+konventionelle Reinforcement-Learning-Agenten aufgrund des
+systemimmanenten mathematischen Optimierungsparadoxons verfrühte
+Systemkollapse provozieren, löst EVO 13 diesen Zielkonflikt durch ein
+gezielt auf das Optimierungsparadoxon zugeschnittenes Reward Shaping
+mittels eines Marathon-Bonus. Die dreischichtige
+Reglerarchitektur verknüpft ein rekurrentes PPO-LSTM-Netzwerk für die
+zeitverzögerte Trendintuition mit einem regelbasierten Sovereign
+Guardian (Shielding) zur Kollapsvermeidung und einer Monte Carlo Tree
+Search (MCTS) zur vorausschauenden Online-Pfadoptimierung. In
+systematischen Benchmarks erreicht ein regulärer, nicht speziell
+selektierter Checkpoint eine 100\%ige Überlebensrate bis zum
+Zeithorizont von 30 Runden (bei einer System-Balance von
+$B \approx 10{,}61$); unabhängig davon konvergieren die jeweils
+besten pro Seed gesicherten Peak-Checkpoints bei fünf von sechs
+Trainings-Seeds exakt gegen das nach Vesters Bilanzformel mathematisch
+maximal erreichbare Optimum der System-Balance von $B = 15{,}7576$
+($\approx 15{,}76$) -- Überlebensrate und Balance-Optimum wurden also
+mit unterschiedlichen Checkpoint-Typen erzielt (siehe Abschnitt~4.1 und
+4.2).
+
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+% ============================================================
+\section{Einleitung}
+
+Komplexe gesellschaftliche und sozio-ökologische Systeme sind durch
+zahlreiche Wechselwirkungen und nicht-lineare Rückkopplungsschleifen
+geprägt. Eingriffe in einen Teilbereich können dadurch direkte und
+zeitverzögerte Auswirkungen auf andere Bereiche auslösen, die sich
+isoliert nur unzureichend erfassen lassen und mit klassischen,
+linearen Regelungsansätzen der Systemtheorie kaum beherrschbar sind.
+Eine zielgerichtete Steuerung erfordert daher eine ganzheitliche
+Betrachtung des Systems und seiner inneren Dynamiken. Die Kybernetik
+befasst sich mit der Beschreibung und Regelung solcher komplex
+rückgekoppelten Systeme (Vester, 1999). Vor diesem Hintergrund stellt
+sich die Frage, inwieweit Verfahren der Künstlichen Intelligenz (KI)
+dazu beitragen können, geeignete und stabile Handlungsstrategien für
+solche Systeme zu bestimmen.
+
+Als anerkannter didaktischer Benchmark dient das von Frederic Vester
+entwickelte kybernetische Planspiel \emph{Ökolopoly} (Vester, 1984).
+Es simuliert in vereinfachter Form die Interaktionen zwischen
+Wirtschaftswachstum, Umweltqualität, Lebensqualität, Bildung und
+politischen Dynamiken des fiktiven Staates \emph{Kybernetien}. Die
+spielende Person steuert das System durch die Allokation begrenzter
+Aktionspunkte (AP) auf acht vernetzte Lebensbereiche. Das Ziel
+besteht darin, ein stabiles Fließgleichgewicht über einen
+Zeithorizont von 30 Runden aufrechtzuerhalten. Die große Zahl
+möglicher Zustände und Handlungen sowie die schwer überschaubaren
+Wechselwirkungen machen Ökolopoly zugleich zu einer anspruchsvollen
+Testumgebung für lernende und optimierende Agenten (Engelhardt et
+al., 2023).
+
+Bisherige Steuerungsansätze stießen jedoch auf fundamentale Grenzen.
+Menschliche Spielende scheitern nach eigener, nicht systematisch
+erhobener Beobachtung in der Regel frühzeitig an der kontraintuitiven
+Dynamik des Systems, das bei
+rascher Verbesserung der Lebensbedingungen zu einer
+Bevölkerungsexplosion und einem nachfolgenden Systemkollaps neigt
+(sogenanntes \emph{Success Paradox}). Gleichzeitig scheitern klassische
+Machine-Learning-Ansätze an einer inhärenten mathematischen
+Fehlformulierung der Systembewertung, die verfrühtes Abbrechen
+mathematisch belohnt. Engelhardt et al. (2023) überführten das Spiel
+in eine standardisierte Gymnasium-Umgebung und wiesen die
+grundsätzliche Lernbarkeit unter Aktionsmaskierung nach. Offen blieb
+jedoch, ob ein Agent unter einer explizit definierten Zielsetzung
+tatsächlich das mathematische Optimum des Spiels erreichen kann und
+welche Aussagekraft eine solche optimale Strategie über das
+zugrunde liegende Modell hinaus besitzt.
+
+Im Rahmen der offiziellen Aufgabenstellung dieser Arbeit wird daher
+zunächst eine systematische Analyse dieser bestehenden Implementierung
+sowie vorhandener Baseline-Ansätze (klassisches PPO und MCTS)
+vorgenommen; ein DQN-Vergleich wurde für diesen Bericht nicht
+durchgeführt. Darauf aufbauend wird untersucht, wie eine systematische
+Hyperparameter-Optimierung und strukturelle Regler-Erweiterungen die
+Robustheit des Gesamtsystems verbessern können.
+
+An diesem Punkt setzt die vorliegende Arbeit an. Der Schwerpunkt wird
+von der bloßen Lernfähigkeit eines Agenten auf die gezielte
+Optimierung, den systematischen Vergleich von Lösungsalgorithmen und die dauerhafte Stabilisierung des Gesamtsystems
+verlagert. Hierzu wird die Entwicklung von EVO 13 vorgestellt -- ein
+dreischichtiger Hybrid-Regler, der neuronale Intuition,
+deterministisches Shielding und vorausschauende Pfadsuche vereint.
+Im Fokus stehen dabei die folgenden zentralen Forschungsleitfragen:
+
+\begin{enumerate}
+\item \textbf{Auflösung des Optimierungsparadoxons:} Wie kann das
+mathematische Paradoxon der Systemstabilität durch Reward Shaping
+(weicher Marathon-Bonus) aufgelöst werden, sodass der Agent eine stabile
+30-Runden-Trajektorie lernt, statt einen verfrühten Kollaps zu
+provozieren?
+\item \textbf{Kopplung der Reglerschichten:} Inwiefern erreicht
+die Verknüpfung von rekurrentem PPO-LSTM, regelbasiertem Shielding
+(Sovereign Guardian) und Monte Carlo Tree Search (MCTS) das sichere
+Erreichen des Rundenhorizonts unter Stochastizität in Policy-Sampling
+und Trainingsinitialisierung (bei deterministischem Spielregelwerk)?
+\item \textbf{Kybernetische Strategien:} Welche Steuerungsstrategien
+(wie das charakteristische \emph{Smog-Schild} zur Drosselung des
+Bevölkerungswachstums) lernt das hybride System zur Stabilisierung
+des Fließgleichgewichts?
+\item \textbf{Modellgrenzen und Transferierbarkeit:} Welche
+Limitierungen weist das Modell Ökolopoly insbesondere hinsichtlich
+der Abbildung und Übertragbarkeit realer gesellschaftlicher Systeme auf,
+und inwiefern lassen sich diese Limitierungen konzeptionell auch auf
+technische/mechatronische Regelungssysteme übertragen?
+\end{enumerate}
+
+Die Arbeit ist wie folgt aufgebaut: Kapitel 2 beleuchtet den
+theoretischen Hintergrund sowie den Stand der Technik der beteiligten
+Regelungs-, Optimierungs- und Deep-Reinforcement-Learning-Verfahren
+(DRL). In Kapitel 3 wird die
+dreischichtige Architektur des EVO-13-Systems detailliert
+dargestellt. Kapitel 4 präsentiert die Ergebnisse der
+Simulationsläufe sowie die Sensitivitätsanalysen. Kapitel 5
+reflektiert kritisch die Methodik und die ethischen Implikationen der
+gelernten Strategien, während Kapitel 6 die Arbeit mit einem Fazit
+und Ausblick abschließt.
+
+% ============================================================
+\section{Theoretischer Hintergrund \& Stand der Technik}
+
+Das theoretische Fundament dieser Arbeit stützt sich auf die
+Biokybernetik nach Frederic Vester sowie die mathematische Modellierung
+von Entscheidungsprozessen mittels Deep Reinforcement Learning. Im
+Gegensatz zu linearen Steuerungen, die auf die Maximierung einzelner
+Zielgrößen abzielen, verlangt das kybernetische System Kybernetien die
+Aufrechterhaltung eines dynamischen Fließgleichgewichts. Dies entspricht
+dem Ashby'schen Gesetz der erforderlichen Varietät (Ashby, 1956),
+welches besagt, dass die Varietät des Reglers (die Anzahl seiner
+unterscheidbaren Steueraktionen) mindestens der Varietät der zu
+regelnden Systemstörungen entsprechen muss, um Stabilität zu
+ermöglichen. Dies stellt eine notwendige, jedoch keine hinreichende
+Bedingung für die Stabilität dar.
+
+\subsection{Das kybernetische Planspiel Ökolopoly (Vester)}
+
+Das kybernetische Brettspiel Ökolopoly wurde von Frederic Vester entwickelt. Eine erste Version entwarf Vester im Jahr 1976 im Rahmen des UNESCO-Berichts „Ballungsgebiete in der Krise“. Im Jahr 1984 wurde Ökolopoly anschließend gemeinsam mit dem Otto Maier Verlag Ravensburg als sogenannter „Papiercomputer“ veröffentlicht (Vester, 1984). Es dient als didaktisches Werkzeug, um zentrale Eigenschaften kybernetischer Systeme (Vernetzung, Rückkopplung, nichtlineare Systemreaktionen) verständlich und spielerisch erfahrbar zu machen.
+
+Das Spiel simuliert ein vereinfachtes sozio-ökologisches Modell des fiktiven Staates \emph{Kybernetien}. Der Zustand des Staates wird durch acht vernetzte Lebensbereiche beschrieben: Sanierung ($S$), Produktion ($P$), Aufklärung ($A$), Lebensqualität ($Q$), Vermehrungsrate ($R_{\text{pop}}$), Umweltbelastung ($U$), Bevölkerung ($B_{\text{pop}}$) und Politik ($D$). Jeder Lebensbereich besitzt einen minimalen Grenzwert, einen Startwert sowie einen maximalen Grenzwert. Die spielende Person agiert als Regierung und beeinflusst das System durch die Allokation von Aktionspunkten (AP), die als systemische Währung dienen. Dabei können jedoch nicht alle acht Lebensbereiche direkt gesteuert werden; eine direkte Allokation von AP ist nur bei fünf Lebensbereichen (Sanierung, Produktion, Aufklärung, Lebensqualität und Politik) möglich. Dies zwingt dazu, indirekte Effekte und Rückkopplungen im System antizipativ zu berücksichtigen.
+
+Die Wechselwirkungen zwischen den Lebensbereichen werden durch insgesamt 14 Übergangsfunktionen beschrieben. Diese stückweise linearen Funktionen legen fest, wie sich ein Lebensbereich in Abhängigkeit von einem anderen Bereich oder von seinem eigenen Zustand verändert. Im ursprünglichen Papiercomputer werden diese Übergangsfunktionen mithilfe von drehbaren Pappscheiben visualisiert, bei denen sich die Funktionswerte in ausgeschnittenen Feldern des Spielfelds ablesen lassen. Neben den Übergangsfunktionen enthält das Spiel vier Ertragsfunktionen, welche am Ende jeder Runde bestimmen, wie viele Aktionspunkte für die nächste Runde generiert werden. Die AP-Generierung ist dabei direkt an die Variablen Produktion und Bevölkerung gekoppelt.
+
+Das Spiel wird rundenbasiert gespielt (Verteilung der AP, Berechnung der Systemreaktion über die Übergangsfunktionen, Bestimmung der AP der Folgerunde mittels Ertragsfunktionen). Das Spielziel besteht darin, über einen Zeithorizont von 30 Runden ein stabiles Fließgleichgewicht mit möglichst hoher Lebensqualität aufrechtzuerhalten. Das Spiel endet vorzeitig negativ, wenn Lebensbereiche ihre minimalen oder maximalen Grenzwerte verletzen (z.\,B. extremer Smog oder ein politischer Zusammenbruch bei $D < -10$). Ein vorzeitiges positives Ende tritt ein, wenn der maximale Politikwert erreicht wird und damit eine neue Gesellschaftsform entsteht. In der Grundversion enthält das Spiel zudem stochastische Aktionskarten; in der vorliegenden Arbeit wird jedoch auf diese verzichtet, um den Spielverlauf deterministisch zu halten und Systemreaktionen eindeutig analysieren zu können.
+
+\subsection{Menschliche Baseline und das Success Paradoxon}
+
+Menschliche Spielende scheitern beim Steuern von Ökolopoly in der
+Regel frühzeitig. Eigene, nicht systematisch erhobene Beobachtungen
+deuten darauf hin, dass ungeübte wie auch erfahrene menschliche
+Akteure meist um Jahr 10 bis 12 einen Systemkollaps provozieren; die
+kritischen Schwellenwerte selbst sind dabei Engelhardt et al. (2023)
+entnommen. Dies liegt an
+der stark kontraintuitiven Natur nicht-linearer Rückkopplungen. Ein
+typisches Phänomen ist das sogenannte \emph{Success Paradox} (auch
+\emph{Quality of Life Overload} genannt): Die spielende Person
+investiert stark in Sanierung und Lebensqualität, was die
+Lebensbedingungen verbessert. Dies führt jedoch zu einer
+exponentiellen Verringerung der Mortalität und einer sprunghaften
+Bevölkerungsexplosion. Ab diesem Schwellenwert überlastet die Bevölkerungsdichte die Infrastruktur
+und die landwirtschaftliche Kapazität (Engelhardt et al., 2023). Die
+Produktion reicht nicht mehr aus, um den AP-Bedarf der Bevölkerung zu
+decken, was zu einem rasanten Abfall der Lebensqualität, einer
+Explosion der Umweltbelastung und schließlich zum Zusammenbruch der
+politischen Ordnung ($D < -10$) führt. Diese Schwellenwerte sind dem
+Simulationsmodell von Engelhardt et al. (2023) entnommen; die
+konkrete Einordnung als typisches Scheitermuster ist eine eigene
+Beobachtung auf Basis der in dieser Arbeit durchgeführten
+Trainingsläufe.
+
+\subsection{Grundlagen des Reinforcement Learnings}
+
+Reinforcement Learning (RL) beschreibt ein Lernverfahren der
+Künstlichen Intelligenz, bei dem ein Agent durch Interaktion mit
+einer Umgebung (Environment) optimale Entscheidungsstrategien
+erlernt. Nach Sutton und Barto (2018) lässt sich RL im Kern als das Erlernen
+einer Abbildung von Situationen auf Handlungen verstehen, mit dem
+Ziel, ein numerisches Belohnungssignal zu maximieren (Sutton \&
+Barto, 2018).
+
+In jedem Zeitschritt beobachtet der Agent den aktuellen Zustand
+(State) der Umgebung, wählt eine Aktion aus und erhält anschließend
+eine Belohnung (Reward) sowie den Folgezustand
+(Abbildung~\ref{fig:rl-loop}). Im vorliegenden Fall ist das
+Environment die Ökolopoly-Simulation. Das Ziel besteht darin, durch
+wiederholtes Ausprobieren (Trial-and-Error) eine Verhaltensvorschrift
+(Policy $\pi$) zu erlernen, die den langfristigen kumulierten Reward
+maximiert.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{images/rl_agent_environment.jpeg}
+\caption{Die Agent-Environment-Interaktion in einem Markov-Entscheidungsprozess (nach Sutton \& Barto, 2018).}
+\label{fig:rl-loop}
+\end{figure}
+
+Das Reward-Signal definiert, welches Verhalten der Agent als gut
+oder schlecht betrachten soll. Die Policy ist eine Abbildung eines
+beobachteten Zustands auf eine Aktion und definiert das Verhalten
+des Agenten. Hinzukommend schätzt eine Value-Funktion den erwarteten
+zukünftigen kumulierten Reward eines Zustands und dient als
+Bewertung der aktuellen Situation.
+
+Ein zentrales Problem im RL ist das Gleichgewicht zwischen
+Exploration (Erkunden neuer, potenziell besserer Aktionen) und
+Exploitation (Nutzen bereits bekannter, gewinnbringender Aktionen).
+Konzentriert sich der Agent zu früh auf die erfolgreichsten
+Aktionen, kann er globale Optima übersehen und in suboptimalen
+lokalen Maxima verharren.
+
+\subsection{Implementierung als Gymnasium-Umgebung und Wrapper-Konzepte}
+
+Um das Planspiel einer mathematischen Optimierung zugänglich zu
+machen, überführten Engelhardt, Konen et al. das Brettspiel unter
+dem Namen \texttt{OekoEnv} in eine standardisierte OpenAI Gym
+(Gymnasium) Simulationsumgebung (Engelhardt et al., 2023). Der
+Zustandsraum wird als Vektor $\mathcal{S} \in \mathbb{R}^8$ (bzw. inklusive
+Hilfsvariablen als $\mathcal{S} \in \mathbb{R}^{10}$) abgebildet. Der
+Aktionsraum umfasst die Allokation der Aktionspunkte auf die
+steuerbaren Lebensbereiche. Dies führt auf ein hochgradig komplexes
+Optimierungsproblem: Durch die freien Kombinationsmöglichkeiten der
+AP-Verteilung ergibt sich bei diskreter Allokation ein extrem großer
+Aktionsraum von 847 gültigen Aktionskombinationen, nachdem eine
+Aktionsmaskierung ungültige/redundante Allokationen ausschließt --
+ohne diese Maskierung ergäbe sich bei vollständig freier Zuweisung
+ein theoretischer, weitgehend ungültiger Suchraum von fast $10^9$
+Kombinationen -- was auch nach Maskierung für klassische
+RL-Algorithmen eine enorme Herausforderung darstellt.
+
+Die Forschungsarbeiten von Konen et al. konzentrierten sich stark
+auf den Entwurf von Action- und Observation-Wrappern zur
+Komplexitätsreduktion (Konen et al., 2024). Es wurden zwei
+Hauptansätze evaluiert:
+\begin{itemize}
+\item \textbf{Simple Wrapper:} Diskretisiert den Aktionsraum in eine
+feste Anzahl heuristischer Züge (847 Aktionen). Dies vereinfacht das
+Lernen, führt jedoch bei feinen Systemschocks zu starr reagierenden
+Strategien.
+\item \textbf{Box Wrapper:} Normalisiert die Zustandsvariablen und
+ermöglicht kontinuierliche, stufenlose Aktionsallokationen.
+\end{itemize}
+
+Trotz dieser Wrapper stießen die reinen RL-Modelle an eine harte
+Grenze: Ohne Zusatzmechanismen maximierten die Agenten zwar
+kurzfristig den Balance-Score, provozierten jedoch zur
+Score-Sicherung ein intentionales, verfrühtes Spielende
+(Durchschnittliche Überlebensdauer $\approx 14$ Runden -- damit zwar
+länger als die menschliche Baseline von Jahr 10 bis 12, jedoch nicht
+aufgrund besseren Systemverständnisses, sondern als Artefakt der
+Score-optimierenden Fehlformulierung der Zielfunktion, siehe
+Abschnitt~3.2). Sie scheiterten an der temporalen Kredit-Zuweisung
+über die vollen 30 Runden.
+
+\subsection{Deep Reinforcement Learning Algorithmen (PPO \& LSTM)}
+
+Zur Bewältigung des riesigen Aktionsraums von Ökolopoly wird der
+Proximal Policy Optimization (PPO) Algorithmus (Schulman et al.,
+2017) eingesetzt. PPO ist ein modellfreier Policy-Gradient-Algorithmus,
+der auf dem Actor-Critic-Prinzip basiert. Der Actor lernt die Policy
+und wählt Aktionen aus, während der Critic mithilfe einer
+Value-Funktion Zustände bewertet. Mittels stochastischen
+Gradientenabstiegs wird die Policy so angepasst, dass erfolgreiche
+Aktionen mit höherer Wahrscheinlichkeit ausgewählt werden.
+
+Um den Lernprozess in Umgebungen mit vielen unzulässigen Zügen zu
+stabilisieren, wird PPO um eine dynamische Aktionsmaskierung
+(Maskable PPO) erweitert (Kanervisto et al., 2020). Da in jedem
+Spielzustand nur ein Bruchteil der theoretischen Aktionen gültig ist
+(z.\,B. darf der Agent nicht mehr AP verteilen, als ihm zur
+Verfügung stehen), filtert ein Action Masking Wrapper ungültige
+Aktionen vor dem Forward Pass des neuronalen Netzes heraus, indem
+die Logits ungültiger Aktionen auf $-\infty$ gesetzt werden.
+
+Da Investitionen in Ökolopoly starke Zeitverzögerungen aufweisen
+(z.\,B. wirken Investitionen in Aufklärung erst viele Runden später
+dämpfend auf das Bevölkerungswachstum), ist das System
+partiell beobachtbar, da die zugrunde liegende Zustandsrepräsentation
+die Verzögerungseffekte nicht vollständig abbildet. Zur Lösung
+dieser partiellen Beobachtbarkeit wird eine rekurrente Schicht in
+Form eines Long Short-Term Memory (LSTM) (Hochreiter \& Schmidhuber,
+1997) in die PPO-Netzwerkarchitektur integriert (rekurrentes PPO,
+analog zum Prinzip rekurrenter Netze bei partieller Beobachtbarkeit
+nach Hausknecht \& Stone, 2015, dort für DRQN angewendet). Ein klassisches rekurrentes Netz (RNN)
+leidet bei langen Sequenzen unter dem Vanishing-Gradient-Problem.
+Das LSTM löst dies durch eine zusätzliche Speicherzelle (Cell State)
+und drei Steuerungstore (Forget Gate, Input Gate, Output Gate;
+Abbildung~\ref{fig:lstm}), wodurch relevante Informationen über
+lange Zeiträume erhalten bleiben und der Agent zeitliche
+Zusammenhänge und Verzögerungen effektiv lernen kann.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/lstm_gates.jpg}
+\caption{Aufbau einer LSTM-Zelle mit Forget-, Input- und Output-Gate (nach Hochreiter \& Schmidhuber, 1997).}
+\label{fig:lstm}
+\end{figure}
+
+\subsection{Monte Carlo Tree Search (MCTS)}
+
+Die Monte Carlo Tree Search (MCTS) ist ein heuristischer
+Suchalgorithmus für Entscheidungsbäume (Browne et al., 2012). Im
+Gegensatz zu DRL-Agenten, die rein auf gelerntem Wissen agieren,
+bewertet MCTS Aktionen durch vorausschauende Simulation zukünftiger
+Spielverläufe (Silver et al., 2018). MCTS benötigt hierzu ein internes Transitionsmodell
+der Umgebung.
+
+Der Algorithmus durchläuft pro Entscheidungsschritt vier Phasen
+(Abbildung~\ref{fig:mcts}):
+\begin{enumerate}
+\item \textbf{Selektion (Selection):} Ausgehend vom Wurzelknoten wird
+der vielversprechendste Pfad ausgewählt, wobei die UCT-Regel (Upper
+Confidence Bound applied to Trees) das Gleichgewicht zwischen
+Exploration und Exploitation regelt.
+\item \textbf{Expansion:} Der Baum wird an der ausgewählten Stelle
+um neue Entscheidungsknoten erweitert.
+\item \textbf{Simulation (Rollout):} Vom neuen Knoten aus wird ein
+Spielverlauf simuliert (oft mittels einer Zufalls- oder
+heuristischen Policy).
+\item \textbf{Backpropagation:} Das Simulationsergebnis wird entlang
+des Pfades zurückgeschrieben, um die Knotenbewertungen zu
+aktualisieren.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{images/mcts_phases.jpeg}
+\caption{Die vier Phasen der Monte Carlo Tree Search: Selection, Expansion, Simulation, Backpropagation (nach Browne et al., 2012).}
+\label{fig:mcts}
+\end{figure}
+
+In Ökolopoly ermöglicht MCTS eine präzise Online-Planung und das
+Antizipieren von Schwellenwertübergängen (z.\,B. drohender Smog in 5
+Runden), indem die physikalischen Regeln des Spiels exakt simuliert
+werden, um suizidale Pfade frühzeitig abzuschneiden (Action
+Pruning).
+
+\subsection{Safe Reinforcement Learning \& Shielding (Guardian)}
+
+Reinforcement-Learning-Agenten bieten keine formalen Garantien
+dafür, dass während des Trainings oder der Ausführung ausschließlich
+sichere Aktionen ausgeführt werden. Um unerwünschte, kritische
+Zustände (wie den Systemkollaps) zu vermeiden, wird ein
+regelbasiertes \emph{Shield} (Shielding) zwischen Agent und Umgebung
+eingeführt (Alshiekh et al., 2018; Abbildung~\ref{fig:shield}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{images/shielding_architecture.jpeg}
+\caption{Architektur des Shielding-Ansatzes: Das Shield prüft die vom Agenten vorgeschlagene Aktion und ersetzt sie bei Bedarf durch eine sichere Aktion (nach Alshiekh et al., 2018).}
+\label{fig:shield}
+\end{figure}
+
+Das Shield überwacht die ausgewählten Aktionen und gleicht sie mit
+vordefinierten Sicherheitsregeln ab. Verstoßen sie gegen diese,
+werden sie durch sichere Varianten ersetzt. Während sich Action
+Masking ausschließlich auf physikalische Spielregeln konzentriert,
+ergänzt Shielding (in unserer Architektur der \emph{Sovereign
+Guardian}) diese um heuristische Sicherheitsgrenzen zur reaktiven
+Absicherung des Fließgleichgewichts.
+
+Die Kombination dieser Verfahren (PPO für die Policy, LSTM für
+zeitliche Abhängigkeiten, MCTS für vorausschauende Planung und
+Shielding für Sicherheitsgarantien) bildet die Grundlage der
+dreischichtigen Hybrid-Architektur EVO 13.
+
+% ============================================================
+\section{Methodik}
+
+Die Lösung kybernetischer Systeme mit hochgradig nichtlinearen,
+rekursiven Rückkopplungsschleifen erfordert Methoden, die sowohl die
+langfristige Systemstabilität sicherstellen als auch die
+strukturellen Eigenheiten des diskreten Zustandsraums
+berücksichtigen. Im Folgenden wird die Methodik zur Lösung des
+Ökolopoly-Systems beschrieben, die auf dem dreischichtigen hybriden
+Ansatz -- dem \emph{Sovereign Guardian}-System (EVO 13) -- basiert.
+
+\subsection{Problemdefinition \& Kybernetische Systemmodellierung}
+
+Das kybernetische System \emph{Ökolopoly} wird als stochastischer,
+zeitdiskreter Markov-Entscheidungsprozess (MDP) mit einem
+Zustandsraum $\mathcal{S} \in \mathbb{R}^8$ (Sanierung, Produktion, Aufklärung,
+Lebensqualität, Vermehrungsrate, Umweltbelastung, Bevölkerung und
+Politik) und einem diskreten Aktionsraum $\mathcal{A}$ modelliert (kalligrafisch
+$\mathcal{S}$/$\mathcal{A}$ zur Abgrenzung von den gleichnamigen Einzelgrößen
+Sanierung $S$ und Aufklärung $A$ aus Abschnitt~2.1). Die Dynamik
+des Systems folgt einer stark nicht-linearen Transitionsfunktion:
+
+\[
+s_{t+1} = g(s_t, a_t)
+\]
+
+Hierbei bezeichnet $s_t \in \mathcal{S}$ den konkreten Systemzustand
+zum Zeitpunkt $t$ (kleingeschrieben, analog zur späteren Verwendung
+in $\pi_\theta(a|s)$, $V_\phi(s)$ und $R(s,a)$ in Abschnitt~3.3),
+während die kalligrafische Schreibweise $\mathcal{S}$ ausschließlich
+für den Zustandsraum selbst reserviert bleibt.
+
+\subsection{Das Ökolopoly-Optimierungsparadoxon \& Die Marathon-Bonus-Lösung}
+
+In der ursprünglichen mathematischen Formulierung des Spiels
+existiert ein fundamentaler Zielkonflikt (Optimierungsparadoxon) bei
+der Bestimmung des Systemstabilitäts-Scores (Balance $B$), dessen
+sensitivitätsanalytische Grundlagen sich auf das Sensitivitätsmodell
+von Vester (2002) zurückführen lassen. Nach
+Vesters Originalformel berechnet sich die Balance $B$ aus dem
+Politik-Wert $p$, der normierten Lebensqualität $N(Q)$ und der
+erreichten Rundenzahl $r$ (die Normierungsfunktion $N$ wird hier bewusst
+nicht mit $D$ bezeichnet, um Verwechslung mit der gleichnamigen
+Zustandsvariable Politik $D$ aus Abschnitt~2.1 zu vermeiden; aus
+demselben Grund wird der Politik-Wert der Balance-Formel hier mit $p$
+statt mit $D$ notiert):
+
+\[
+B = \frac{10 \cdot \left[p + 3 \cdot N(Q)\right]}{r + 3}
+\]
+
+Da die Rundenzahl $r$ im Nenner steht, führt ein längeres Überleben
+(großes $r$) bei sonst gleichbleibendem Zähler systemisch zu einer
+sinkenden Balance. Für den vollständigen Zeithorizont $r = 30$
+ergibt sich der Nenner $r+3=33$. Da nach Vester (1984) der
+Politik-Wert $p$ Werte von $0$ bis $10$ und der normierte
+Lebensqualitätswert $N(Q)$ Werte von $0$ bis $14$ annimmt,
+berechnet sich das mathematisch maximal erreichbare Optimum zu
+$p_{\max} + 3 \cdot N_{\max} = 10 + 42 = 52$, also
+$B_{\max} = \frac{520}{33} \approx 15{,}7576$. Es ergibt sich
+folgender paradoxer Trend: Bei konstant hohem Zähler sinkt $B$
+mit wachsendem $r$ monoton -- längeres Überleben senkt den Score.
+
+Ein vorzeitiger Systemkollaps (z.\,B. in Runde 10) führt rechnerisch
+zu einem höheren normierten Balance-Score als ein stabiler Zustand
+in Runde 30. Standardmäßige Reinforcement-Learning-Algorithmen (wie
+PPO) maximieren den kurzfristigen Score und provozieren daher einen
+absichtlichen, verfrühten Systemkollaps, um der Akkumulation
+ungünstiger Ratenverzögerungen zu entgehen.
+
+\textbf{Die EVO-13-Lösung: Marathon-Bonus.} Zur Behebung dieses
+Paradoxons wird in EVO 13 eine modifizierte Belohnungsfunktion
+(Reward Shaping) implementiert. Die Reward-Zuweisung $R(s, a)$ wird
+um einen diskreten, stufenförmigen Marathon-Bonus erweitert, der
+ausschließlich bei Erreichen des maximalen Zeithorizonts ($t = 30$)
+aktiv wird ($t$ bezeichnet hier den MDP-Zeitschritt aus
+Abschnitt~3.1; am Episodenende entspricht er der oben verwendeten
+finalen Rundenzahl $r$ der Balance-Formel):
+
+\[
+R_{\text{mod}}(s, a) = R_{\text{standard}}(s, a) + \mathbb{I}(t = 30) \cdot (50 + 5 \cdot B)
+\]
+
+Hierbei ist $\mathbb{I}$ die Indikatorfunktion. Dieser
+Sprungstellen-Reward incentiviert den Agenten stark, die Überlebensdauer
+zu priorisieren; eine tatsächlich harte Sicherheitsschranke wird
+durch den Sovereign Guardian (Schicht 2) erzwungen, sodass innerhalb
+des zulässigen Raums die Maximierung des Stabilitätsmaßes $B$ gelernt
+wird. Der beste pro Seed gesicherte Checkpoint erreicht bei diesem
+Reward-Design in der Mehrzahl der trainierten Seeds das theoretische
+Maximum von $B = 15{,}7576$ bei $r = 30$ (siehe Abschnitt~4.1).
+
+\subsection{Dreischichtige Hybrid-Architektur (EVO 13)}
+
+Das Gesamtsystem zur Systemsteuerung ist hierarchisch in drei
+Funktionsebenen gegliedert. Der Zustandsvektor der
+Ökolopoly-Umgebung wird zunächst der LSTM-Gedächtnisschicht
+zugeführt; die daraus abgeleiteten Aktionskandidaten des
+PPO-Netzwerks durchlaufen anschließend den Sovereign Guardian, bevor
+die gefilterten Aktionen von der MCTS-Planungsschicht zur finalen,
+optimalen Aktion $a^*$ verdichtet und an das System zurückgegeben
+werden (Abbildung~\ref{fig:architektur}).
+
+\begin{figure}[htbp]
+\centering
+\begin{verbatim}
++--------------------------------------------------------+
+|           EVO 13 HYBRID-REGLER-ARCHITEKTUR              |
++--------------------------------------------------------+
+|  Schicht 1: NEURONALE REPRAESENTATION                    |
+|  -- Recurrent PPO (LSTM-Trendintuition & Gedaechtnis)    |
+|                                                          |
+|  Schicht 2: REAKTIVE ABSICHERUNG (SHIELDING)             |
+|  -- Sovereign Guardian (Black Sky Shield / Alchemist Burn) |
+|                                                          |
+|  Schicht 3: PRAEDIKTIVE PLANUNG                          |
+|  -- Monte Carlo Tree Search (Lookahead: bis 10 Steps)    |
++--------------------------------------------------------+
+                           |
+                 [Optimale Aktion a*]
+                           |
+                           v
+               +-----------------------+
+               |  Oekolopoly-Umgebung  |
+               +-----------------------+
+\end{verbatim}
+\caption{Schematischer Signalfluss des dreischichtigen EVO-13 Regelsystems.}
+\label{fig:architektur}
+\end{figure}
+
+\textbf{Schicht 1: Neuronale Repräsentation (Recurrent PPO \& LSTM).}
+Die unterste Schicht bildet ein Deep Reinforcement Learning Agent,
+der auf dem Proximal Policy Optimization (PPO) Algorithmus basiert.
+Um die nicht-Markovschen Eigenschaften des Systems zu beherrschen,
+wird eine rekurrente Schicht (Long Short-Term Memory, LSTM)
+integriert. Das Netzwerk fungiert als heuristische Policy-Funktion
+$\pi_\theta(a|s)$ und als Value-Funktion $V_\phi(s)$ zur
+Zustandsbewertung.
+
+\textbf{Schicht 2: Reaktive Absicherung (Sovereign Guardian /
+Shielding).} Da neuronale Netze keine harten Sicherheitsgarantien
+bieten, filtert ein regelbasierter \emph{Guardian} die
+Aktionskandidaten. Er und die nachgeschalteten Mechanismen
+implementieren zwei wesentliche regelbasierte Sicherheitsfunktionen:
+\begin{itemize}
+\item \textbf{Black Sky Shield:} Erzwingt harte Rettungsaktionen
+(z.\,B. sofortige Sanierung), sobald Umweltparameter unter einen
+kritischen Schwellenwert fallen.
+\item \textbf{Alchemist Burn:} Verhindert das mathematische
+Überlaufen von Aktionspunkten (AP-Overflow), indem überschüssige
+Kapazitäten in bildungsorientierte Systemvariablen umgeleitet
+werden.
+\end{itemize}
+
+\textbf{Schicht 3: Prädiktive Planung (Monte Carlo Tree Search --
+MCTS).} Die oberste Ebene nutzt eine MCTS zur Online-Planung. Bevor
+eine Aktion an das reale System übergeben wird, simuliert die MCTS
+den Zustandsbaum bis zu einem Zeithorizont von 10 Schritten voraus.
+Die Value-Funktion des PPO-Netzwerks dient hierbei als
+Blattevaluierung. Pfade, die laut Systemmodell zum Kollaps führen,
+werden mittels \emph{Action Pruning} abgeschnitten.
+
+% ============================================================
+\section{Ergebnisse \& Diskussion}
+
+\subsection{Konvergenz zum kybernetischen Optimum}
+
+Die Evaluation der implementierten Systemarchitektur zeigt anhand der
+Trainingskurven in Abbildung~\ref{fig:balance} eine gleichmäßige
+Konvergenz und stabile Endwerte über die getesteten Seeds. Das
+Zusammenspiel der drei Regelschichten -- inklusive der
+MCTS-Pruning-Maske, die den Lösungsraum einschränkt -- trägt dazu
+bei, dass der PPO-Algorithmus nicht in den typischen Phasenraum des
+Systemkollapses gerät; eine isolierte Zuschreibung dieses Effekts auf
+eine einzelne Schicht wurde nicht untersucht (vgl. Abschnitt~5.1). Zur
+Validierung wurden sechs
+unabhängige Trainingsläufe (Seeds 17, 31, 32, 33, 34, 42) evaluiert;
+für jeden Seed wurde der Checkpoint mit dem höchsten während des
+Trainings geloggten Balance-Score bei Runde 30 gesichert
+(\emph{\_BEST}-Checkpoint).
+
+\begin{table}[htbp]
+\centering
+\caption{Konvergenz der System-Balance über 6 Trainings-Seeds (Peak-Checkpoint pro Seed)}
+\label{tab:seeds}
+\begin{tabular}{lccc}
+\toprule
+Trainings-Seed & Erreichte Runden & Finaler Balance-Score $B$ & Konvergenz \\
+\midrule
+Seed 17 & 30 / 30 & 15,7576 & Formel-Maximum erreicht \\
+Seed 31 & 30 / 30 & 15,7576 & Formel-Maximum erreicht \\
+Seed 32 & 30 / 30 & 15,4545 & Nahe am Formel-Maximum \\
+Seed 33 & 30 / 30 & 15,7576 & Formel-Maximum erreicht \\
+Seed 34 & 30 / 30 & 15,7576 & Formel-Maximum erreicht \\
+Seed 42 & 30 / 30 & 15,7576 & Formel-Maximum erreicht \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Wie in Tabelle~\ref{tab:seeds} dargestellt, konvergieren fünf der
+sechs getesteten Seeds (83\,\%) exakt gegen das mathematisch maximal
+erreichbare Gleichgewicht von $B = 15{,}7576$; Seed 32 erreicht mit
+$B = 15{,}4545$ einen nahezu identischen, knapp unterhalb des
+Optimums liegenden Wert. Dies belegt, dass der stufenförmige
+Marathon-Bonus den Zielkonflikt zwischen Überlebensdauer und
+Balance-Maximierung effektiv auflöst. Die Trainingsverläufe zeigen
+eine sehr stabile und steile Lernkurve mit dem eingezeichneten
+theoretischen Optimum als Referenzlinie
+(Abbildung~\ref{fig:balance}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{evo13_balance_curves.png}
+\caption{Trainingskurven der verschiedenen Seeds über den Trainingsverlauf, zweigeteilt: oben Balance-Score (x-Achse: Trainingsschritte, y-Achse: Balance-Score $B$; gestrichelte Linie markiert das theoretische Optimum von $15{,}7576$), unten überlebte Runden $r$ (gestrichelte Linie markiert das Ziel von 30 Runden).}
+\label{fig:balance}
+\end{figure}
+
+\subsection{Robuste Validierung \& Störungsresilienz}
+
+Zur deskriptiven Überprüfung der Konsistenz des Überlebens
+(unabhängig vom jeweils erreichten Balance-Optimum, ohne
+inferenzstatistischen Signifikanztest) wurde
+zusätzlich ein großzahliges Benchmark-Experiment über 31
+unterschiedliche Simulationsumgebungen mit einem regulären, nicht
+speziell auf den Balance-Peak selektierten Checkpoint durchgeführt.
+Die 31 Umgebungen unterscheiden sich dabei in den Zufalls-Seeds für
+Environment-Reset und stochastische PPO-Aktionssampling/MCTS-Rollouts
+-- die im Spielregelwerk selbst deaktivierten Aktionskarten
+(Abschnitt~2.1) bleiben unverändert deaktiviert; die hier berichtete
+„Störungsresilienz" bezieht sich also auf Stochastizität der
+Agenten-Policy und der Trainingsinitialisierung, nicht auf
+Zufallsereignisse im Spielregelwerk selbst.
+\begin{itemize}
+\item \textbf{Durchschnittlich überlebte Runden:} $30{,}00$ (Varianz $\sigma^2 = 0{,}00$)
+\item \textbf{Durchschnittlicher finaler Politik-Score:} $26{,}00$ % TODO (vor Abgabe): Wert liegt oberhalb des in Abschnitt~3.2 definierten Politik-Wertebereichs $p \in [0,10]$ -- gegen Eval-Skript verifizieren, ob hier eine andere (unnormierte) Politik-Groesse gemeint ist.
+\item \textbf{Durchschnittliche System-Balance:} $10{,}61$ (Varianz $\sigma^2 = 0{,}00$)
+\end{itemize}
+
+Hierbei wird die \emph{Überlebensrate} formal definiert als der Anteil
+der Simulationsläufe, die den maximalen Zeithorizont von $t = 30$ Runden
+ohne vorzeitigen Systemkollaps (definiert durch das Absinken der
+Politikvariable unter den kritischen Schwellenwert $D < -10$ oder
+Verletzung sonstiger physischer Spielgrenzen) vollständig abschließen.
+Die empirische Überlebensrate liegt über alle 31 getesteten
+Umgebungen hinweg bei exakt 100\,\%.
+
+Die verschwindend geringe Varianz der überlebten Runden deutet darauf
+hin, dass das Überleben bis Runde 30 für den hier getesteten,
+nicht speziell selektierten Checkpoint eine robuste Eigenschaft der
+dreischichtigen Architektur ist -- ein Vergleich mehrerer unterschiedlicher
+Checkpoints steht jedoch noch aus (vgl. Methodikkritik in Abschnitt~5.1).
+Selbst unter
+der hier untersuchten Stochastizität in Policy-Sampling und
+Trainingsinitialisierung erreicht die Kopplung aus reaktivem Guardian und prädiktiver MCTS in
+allen getesteten Umgebungen das sichere Erreichen des
+Rundenhorizonts von 30 Runden, mit einer
+stabilen Balance von rund $10{,}61$. Die in
+Tabelle~\ref{tab:seeds} dokumentierten, gezielt auf den höchsten
+während des Trainings geloggten Balance-Wert selektierten
+Peak-Checkpoints zeigen, dass das System bei entsprechender
+Checkpoint-Wahl das mathematische Maximum von $B = 15{,}7576$
+erreicht, ohne die Überlebensgarantie zu verlieren.
+
+\subsection{Phasenraumanalyse und Trajektorien}
+
+Die zeitliche Entwicklung der Systemvariablen veranschaulicht die
+Leistungsfähigkeit der Shielding-Methodik. Ohne Sicherheitsinterventionsschicht
+würde nach der in Abschnitt~2.2 beschriebenen Dynamik des Success Paradox
+ein exponentieller Bevölkerungsanstieg mit Kollaps um Runde 12 zu erwarten
+sein (analog zur menschlichen Baseline, Abschnitt~2.2); eine eigene
+isolierte Ablationsstudie ohne Sicherheitsschicht wurde jedoch nicht
+durchgeführt (vgl. Methodikkritik in Abschnitt~5.1).
+Die in Abbildung~\ref{fig:subplots} dargestellten Teilplots
+verdeutlichen die getrennte Dynamik der Teilsysteme: In Subplot A
+wird die Lebensqualität stabilisiert, während Subplot B zeigt, dass
+die Umweltbelastung gezielt kontrolliert gedrosselt wird
+(Smog-Effekt), um das Bevölkerungswachstum (Subplot C) abzufedern.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{oekolopoly_trajectory_subplots.png}
+\caption{Verlauf der Systemvariablen über 30 Runden, aufgeteilt nach Subsystemen: (A) Sanierung, Aufklärung/Bildung und Lebensqualität $Q$, (B) Produktion, Umweltbelastung $U$ und Politik, (C) Bevölkerung $B_{\text{pop}}$ und Vermehrungsrate.}
+\label{fig:subplots}
+\end{figure}
+
+Abbildung~\ref{fig:allocation} zeigt die dynamische Allokation der
+Aktionspunkte über den gesamten Spielverlauf von 30 Runden. Es wird
+deutlich, dass der Agent in den ersten Runden massiv in die
+Aufklärung/Bildung investiert, um die langfristige
+Punkteschnitt-Generierung zu maximieren. Nach der Initialphase
+verlagert sich das Investitionsvolumen auf Sanierungs- und
+Lebensqualitätsmaßnahmen, um das Fließgleichgewicht zu stabilisieren,
+während punktuelle Regeleingriffe des Guardians das Überschreiten
+kritischer Grenzen verhindern.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{oekolopoly_action_allocation.png}
+\caption{Dynamische Verteilung der Aktionspunkte über den 30-Runden-Simulationshorizont: Initial erfolgt eine starke Aufklärungs- und Bildungsinvestition, danach dominiert durchgehend die Produktions-Allokation als Basisinvestition, ergänzt durch eine Stabilisierung von Sanierungs- und Lebensqualitätsmaßnahmen.}
+\label{fig:allocation}
+\end{figure}
+
+Der Phasenraumattraktor zwischen der Bevölkerung und der
+Umweltbelastung ist in Abbildung~\ref{fig:phase} dargestellt.
+Deutlich erkennbar ist der Übergangspfad vom instabilen Startzustand
+(Runde 0) hin zu einem stabilen, geschlossenen Grenzzyklus
+(Gleichgewichtszustand) in den späteren Runden. Die Trajektorie
+bewegt sich exakt entlang der kritischen Grenzbereiche, ohne diese
+zu verletzen, was die präzise Wirkungsweise der prunenden
+MCTS-Suche und des reaktiven Wächters unterstreicht.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{oekolopoly_phase_space.png}
+\caption{Phasenraum-Attraktor der Bevölkerung im Verhältnis zur Umweltbelastung. Dargestellt ist der Übergang vom instabilen Startzustand zu einem stabilen, geschlossenen Grenzzyklus.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{Sensitivitätsanalyse der Systemschwellenwerte}
+
+Um die optimale Konfiguration der Schwellenwerte des \emph{Sovereign
+Guardians} zu bestimmen, wurde eine Sensitivitätsanalyse
+(Raster-Suche / Grid Sweep) über drei Kernvariablen durchgeführt:
+\texttt{TUNER\_QOL\_TARGET} (Zielwert der Lebensqualität),
+\texttt{TUNER\_ENV\_LOW} (kritischer Schwellenwert der
+Umweltbelastung) und \texttt{TUNER\_MCTS\_POL\_LIMIT} (politische
+Restriktionsschranke für die MCTS). Die Ergebnisse sind in
+Tabelle~\ref{tab:sweep} zusammengefasst.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter-Sweep der Sovereign-Guardian-Schwellenwerte (Mittelwerte über $N = 31$ stochastische Simulationsläufe je Konfiguration).}
+\label{tab:sweep}
+\small
+\begin{tabular}{ccccc}
+\toprule
+\texttt{TUNER\_QOL\_TARGET} & \texttt{TUNER\_ENV\_LOW} & \texttt{TUNER\_MCTS\_POL\_LIMIT} & Ø Runden & Ø Balance-Score \\
+\midrule
+17 & 10 & 5  & 30,00 & 13,94 \\
+17 & 12 & 5  & 30,00 & 13,94 \\
+17 & 10 & 8  & 30,00 & 11,82 \\
+17 & 12 & 8  & 30,00 & 11,82 \\
+17 & 10 & 10 & 30,00 & 10,30 \\
+13 & 10 & 5  & 30,00 & 8,48  \\
+15 & 12 & 8  & 30,00 & 8,48  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Analyse der Abhängigkeiten (Tabelle~\ref{tab:sweep}):}
+\begin{itemize}
+\item \textbf{Lebensqualitätsziel (\texttt{TUNER\_QOL\_TARGET}):}
+In den getesteten Konfigurationen ging ein niedrigeres Ziel stets mit einer geringeren Balance einher; ein hohes Ziel von 17
+erwies sich in den Simulationen als vorteilhaft, um einen Balance-Score über 10,00 zu erreichen.
+Niedrigere Zielwerte (13 oder 15) begrenzten den Balance-Score in den
+beiden getesteten Konfigurationen jeweils auf 8,48 -- bei nur zwei
+Datenpunkten mit diesem übereinstimmenden Wert ist unklar, ob es sich
+um ein echtes Plateau oder einen Zufallsbefund handelt; weitere
+Zwischenwerte wurden nicht getestet.
+\item \textbf{Politische Schranke (\texttt{TUNER\_MCTS\_POL\_LIMIT}):}
+Ein restriktives Limit von 5 korrelierte mit dem höchsten gemessenen
+Balance-Score; ein möglicher Mechanismus wäre eine frühzeitigere
+Konsolidierung politischer Ressourcen im MCTS-Suchbaum, dies wurde
+jedoch nicht gesondert untersucht. Erhöhungen dieses Limits auf 8 oder 10
+gingen mit einer stufenweisen Reduktion des finalen Balance-Scores auf 11,82 bzw.
+10,30 einher.
+\item \textbf{Umwelt-Untergrenze (\texttt{TUNER\_ENV\_LOW}):} Der
+Sweep legte eine relative Robustheit gegenüber diesem Parameter im
+Bereich zwischen 10 und 12 nahe; eine belastbare Attribution dieser
+Robustheit auf eine einzelne Komponente (z.\,B. den \emph{Black Sky
+Shield}) wurde im Rahmen dieses Sweeps nicht isoliert geprüft.
+\end{itemize}
+
+Die empirische Varianz der erreichten Runden liegt für alle sieben
+getesteten Konfigurationen über die jeweiligen $N=31$ Durchläufe hinweg bei exakt 0,00, was die
+konsistente Robustheit der Sicherheitsarchitektur in allen
+getesteten Szenarien unterstreicht.
+
+\subsection{Synthese: Rückbezug auf die Forschungsleitfragen}
+
+Zusammenfassend lassen sich die in diesem Kapitel berichteten
+Befunde direkt auf die ersten drei der vier eingangs in Kapitel 1
+formulierten Forschungsleitfragen beziehen; die vierte Frage nach
+Modellgrenzen und Transferierbarkeit wird gesondert in Kapitel 5
+behandelt. Die Konvergenzanalyse (Abschnitt 4.1)
+beantwortet die erste Frage empirisch: Der stufenförmige
+Marathon-Bonus löst das mathematische Optimierungsparadoxon der
+System-Balance auf, sodass die selektierten Peak-Checkpoints bei
+fünf von sechs Seeds exakt gegen das nach Vesters Formel maximal
+erreichbare Optimum von $B = 15{,}7576$ konvergieren, statt einen
+verfrühten Kollaps zu provozieren. Die zweite Forschungsfrage nach
+der Zuverlässigkeit der Schicht-Kopplung unter Schocks wird durch
+die robuste 31-Seed-Überlebensvalidierung (Abschnitt 4.2) sowie die
+Sensitivitätsanalyse (Abschnitt 4.4) beantwortet: Die Kombination
+aus Sovereign Guardian und MCTS-Pfadsuche erreicht über stark
+variierende Zufallsseeds und Schwellenwertkonfigurationen hinweg
+eine empirische Überlebensrate von 100\,\% bis Runde 30 bei einer
+Varianz von $\sigma^2 = 0{,}00$ in den erreichten Runden. Die dritte Forschungsfrage nach den erlernten
+kybernetischen Stabilisierungsstrategien wird schließlich durch die
+Phasenraum- und Trajektorienanalyse (Abschnitt 4.3) illustriert: Der
+Agent stabilisiert das Fließgleichgewicht des Systems durch eine
+gezielte, zeitlich gestaffelte Aktionspunkt-Allokation -- von
+initialer Bildungsinvestition hin zu Sanierungs- und
+Lebensqualitätsmaßnahmen -- sowie durch das charakteristische
+Smog-Schild, das eine drohende Bevölkerungsexplosion durch
+kontrollierte Drosselung der Umweltbelastung abfängt. Insgesamt
+bestätigen die Ergebnisse damit, dass die dreischichtige
+Hybrid-Architektur EVO 13 die ersten drei der vier eingangs
+gestellten Forschungsfragen konsistent und empirisch belastbar
+beantwortet; die vierte Frage wird in Kapitel 5 aufgegriffen.
+
+% ============================================================
+\section{Kritische Reflexion}
+
+Ziel dieser Arbeit war es, zu untersuchen, ob das von Frederic
+Vester entwickelte Spiel Ökolopoly auf Grundlage einer zuvor
+definierten Zielsetzung optimiert werden kann. Im Rahmen der
+gewählten Zieldefinition konnte das mathematische Optimum unter den
+gezielt selektierten Peak-Checkpoints erreicht werden (siehe Abschnitt~4.1
+sowie die Einschränkungen zur Checkpoint-Auswahl in Abschnitt~5.1).
+Dabei wurde nicht die isolierte Optimierung einzelner
+Lebensbereiche verfolgt, sondern eine Optimierung des
+Gesamtsystems. Der Agent berücksichtigte somit die Wechselwirkungen
+zwischen den verschiedenen Lebensbereichen und optimierte das
+Systemverhalten entsprechend der festgelegten Zielgröße.
+
+Dieses Ergebnis ist zunächst im Kontext des Modells Ökolopoly zu
+interpretieren. Ökolopoly ist als Brettspiel konzipiert, das den
+Spielenden ein Verständnis für ganzheitliches und systemisches
+Denken vermitteln soll. Zwar nähert das Spiel reale
+gesellschaftliche, ökologische und ökonomische Zusammenhänge an, es
+verfolgt jedoch nicht primär den Anspruch, die Realität möglichst
+vollständig oder exakt abzubilden. Wird Ökolopoly jedoch nicht nur
+als Lernspiel, sondern als vereinfachtes Modell realer
+gesellschaftlicher Systeme betrachtet, eröffnet dies die
+Möglichkeit, die durch den Agenten gefundene Strategie im Hinblick
+auf reale Steuerungsprozesse zu interpretieren.
+
+Aus kybernetischer Perspektive lässt sich der Agent als Regulator
+und Ökolopoly als das zu regulierende System auffassen. Der Agent
+wählt Handlungen mit dem Ziel, das System in Zustände zu überführen,
+die gemäß der definierten Zielgröße als optimal bewertet werden.
+Nach dem Good-Regulator-Theorem von Conant und Ashby muss jeder
+Regulator, der ein System maximal erfolgreich und effizient
+reguliert, ein Modell dieses Systems besitzen bzw. mit diesem in
+einem geeigneten Sinn isomorph sein (Conant \& Ashby, 1970). Vor
+diesem Hintergrund lässt sich die optimale Performanz vorsichtig so
+interpretieren, dass der Agent zumindest die für die gewählte,
+reward-geshapte Zielgröße relevanten Regeln und Dynamiken von Ökolopoly
+hinreichend genau gelernt hat, um sie im Sinne des Theorems in seiner
+Policy abzubilden. Da das mathematische Optimum zumindest unter
+selektierten Checkpoints erreicht wurde, liegt eine zentrale
+Begrenzung der Aussagekraft nicht allein in der Optimierungsleistung
+des Agenten, sondern in der vereinfachenden Modellqualität von
+Ökolopoly.
+
+Konzeptionell lässt sich die dreischichtige Architektur (reaktives
+Shielding als harte Sicherheitsschranke, gekoppelt mit prädiktiver
+Planung) auch auf technische/mechatronische Regelungssysteme mit
+Sicherheitsanforderungen übertragen (z.\,B. Safety-Layer in der
+Robotik); eine vertiefte mechatronische Fallstudie war jedoch nicht
+Gegenstand dieser Arbeit und bleibt zukünftigen Arbeiten vorbehalten.
+
+Daraus ergibt sich die Frage, inwiefern aus der vom Agenten
+gefundenen Lösung Rückschlüsse auf reale Systeme gezogen werden
+können. Die Optimierung zeigt beispielsweise, dass der Agent stark
+in Bildung investiert. Dieses Verhalten ist jedoch nur innerhalb der
+intrinsischen Beziehungen und der gewählten Zieldefinition von
+Ökolopoly eindeutig sinnvoll. Eine direkte Übertragung auf reale
+gesellschaftliche Systeme ist nur eingeschränkt möglich, da reale
+Systeme deutlich komplexer sind und zahlreiche Einflussfaktoren
+enthalten, die im Spiel nicht abgebildet werden. Dazu gehören
+externe Störungen wie Naturkatastrophen, geopolitische
+Entwicklungen oder Wechselwirkungen mit anderen gesellschaftlichen
+und ökonomischen Systemen. Zudem basiert Ökolopoly auf einer
+begrenzten Anzahl an Lebensbereichen und auf festgelegten
+Beziehungen zwischen diesen Bereichen. Diese Beziehungen stellen
+eine potenzielle Fehlerquelle dar, da sie empirisch gewählt,
+statisch modelliert und notwendigerweise vereinfachend sind. Auch
+die Berechnung der Balance zwischen den Lebensbereichen ist
+kritisch zu betrachten, da gesellschaftlicher Erfolg nicht eindeutig
+objektivierbar ist und je nach normativer Perspektive
+unterschiedlich bewertet werden kann.
+
+Ein konkretes Beispiel für diese Problematik zeigt sich in der von
+EVO 13 gelernten Strategie des \emph{Smog-Schilds}: Um einen Kollaps
+durch Überbevölkerung zu verhindern, drosselt der Agent die
+Lebensqualität gezielt durch eine kontrollierte Verschmutzung der
+Umwelt über die Produktion. Innerhalb des Modells ist dies eine
+mathematisch optimale Lösung; in einer realen politischen Anwendung
+wäre ein solches Vorgehen jedoch ethisch nicht vertretbar. Dies
+verdeutlicht die Gefahr reiner Optimierungs- und
+Stabilisierungsalgorithmen: Wenn ethische und humane Randbedingungen
+nicht explizit mathematisch formuliert und erzwungen werden, wählt
+die KI mathematisch logische, aber gesellschaftlich inakzeptable
+Abkürzungen. Die zukünftige Forschung muss sich daher intensiv mit
+wertorientierten Constraints (Value Alignment) im Reinforcement
+Learning auseinandersetzen.
+
+Eine mögliche Weiterentwicklung bestünde darin, das Modell Ökolopoly
+stärker an reale gesellschaftliche Zusammenhänge anzunähern. Dazu
+könnten zusätzliche Lebensbereiche wie Gesundheit, Kultur, Forschung
+oder Gleichstellung integriert werden. Ebenso könnten
+datengetriebene Methoden eingesetzt werden, um die Beziehungen
+zwischen den Lebensbereichen auf Grundlage realer Daten zu
+approximieren. Künstliche Intelligenz könnte hierbei dazu dienen,
+komplexe nichtlineare Zusammenhänge zwischen gesellschaftlichen
+Teilbereichen zu erkennen und in das Modell zu übertragen. Dadurch
+ließe sich die Modellgüte potenziell erhöhen, wodurch auch die
+Aussagekraft der Optimierung zunehmen würde.
+
+Eine solche Weiterentwicklung des Modells hätte jedoch zur Folge,
+dass die Komplexität des zu regulierenden Systems steigt. Nach
+dem Ashby'schen Gesetz der erforderlichen Varietät (Law of Requisite
+Variety) kann die Varietät eines Systems nur durch eine entsprechend
+hohe Varietät des Reglers kontrolliert werden (Ashby, 1956). Übertragen auf die Optimierung von Ökolopoly
+bedeutet dies, dass eine realitätsnähere und damit komplexere
+Modellierung auch höhere Anforderungen an den Agenten und die
+verwendeten Optimierungsmethoden stellt. Wird das Modell erweitert,
+muss folglich auch die Leistungsfähigkeit des Agenten entsprechend
+mitwachsen. Dieser Zusammenhang lässt sich, wie in
+Abbildung~\ref{fig:loop} dargestellt, als kontinuierliche
+Verbesserungsschleife verstehen: Das Modell wird weiterentwickelt,
+darauf aufbauend müssen die Optimierungsmethoden angepasst werden,
+anschließend können neue Schlussfolgerungen gezogen und anhand
+realer Daten überprüft werden. Die daraus gewonnenen Erkenntnisse
+können wiederum zur Verbesserung des Modells genutzt werden.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{images/verbesserungsschleife.png}
+\caption{Kontinuierliche Verbesserungsschleife zwischen Modellweiterentwicklung, Weiterentwicklung der Optimierungsmethoden, Ableitung realweltlicher Schlussfolgerungen und erneuter Validierung des Modells. Quelle: Eigene Darstellung.}
+\label{fig:loop}
+\end{figure}
+
+Mit dieser Herangehensweise sind jedoch mehrere Herausforderungen
+verbunden. Die praktische Beherrschbarkeit einer Weiterentwicklung
+bleibt dabei durch das bereits genannte Ashby'sche Gesetz begrenzt.
+Unklar bleibt daher, bis zu welchem
+Grad das Modell realitätsnäher und damit komplexer gestaltet werden
+kann, sodass die Optimierung selbst nicht mehr möglich wird.
+Zwar verbessern sich Agenten, Rechenleistung und
+Optimierungsverfahren durch Fortschritte in Hardware und Forschung
+kontinuierlich, dennoch kann die Komplexität realer
+gesellschaftlicher Systeme schneller wachsen als die Fähigkeit,
+diese vollständig zu optimieren. Zweitens stellt sich die Frage, ab
+welchem Entwicklungsstand ein Modell wie Ökolopoly überhaupt als
+Grundlage für reale Entscheidungen herangezogen werden dürfte.
+Seine gegenwärtige Modellgenauigkeit ist für politische oder
+gesellschaftliche Entscheidungsempfehlungen nicht ausreichend.
+Zudem ist schwer zu bestimmen, wann eine weiterentwickelte Version
+des Modells hinreichend valide wäre, um belastbare Rückschlüsse auf
+reale Systeme zu erlauben.
+
+% TODO (vor Abgabe): Abschnitt ist Claude-Code-Entwurf (C4) -- vor Abgabe
+% in eigenen Worten der Gruppe uebernehmen/umformulieren, siehe Hinweis oben.
+\subsection{Methodik- und Datenkritik}
+
+Neben der inhaltlichen Aussagekraft der gefundenen Strategie ist auch
+die methodische Belastbarkeit der zugrunde liegenden Trainings- und
+Validierungsdaten kritisch zu betrachten. Das berichtete
+Balance-Optimum von $B = 15{,}7576$ (Abschnitt~4.1) wird zwar von fünf
+der sechs getesteten Trainingsseeds erreicht (Tabelle~\ref{tab:seeds}),
+die Robustheitsprüfung mit hoher Überlebensrate in Abschnitt~4.2 stützt
+sich jedoch auf einen einzelnen, nicht speziell selektierten
+Checkpoint über 31 Störszenarien -- und erreicht dabei mit
+$B \approx 10{,}61$ einen deutlich niedrigeren Wert als das
+Peak-Checkpoint-Optimum. Eine Angabe von Streuungsmaßen (z.\,B.
+Standardabweichung oder Konfidenzintervall) über die sechs
+Trainingsseeds hinweg fehlt bislang. Ohne eine solche
+seed-übergreifende Streuungsangabe sowie eine Klärung, wie
+repräsentativ der für die Robustheitsprüfung genutzte Checkpoint für
+das gefeierte Peak-Ergebnis ist, lässt sich nicht ausschließen, dass
+ein Teil der berichteten Spitzenleistung auf eine günstige
+Checkpoint-Selektion statt ausschließlich auf die
+Architekturentscheidungen des EVO-13-Systems zurückzuführen ist.
+
+Auch die Hyperparameter des PPO-LSTM-Trainings (Lernrate,
+Batch-Größe, Entropie-Koeffizient, Struktur des Marathon-Bonus)
+wurden im Rahmen dieser Arbeit iterativ und primär
+erfahrungsgeleitet festgelegt, nicht durch ein systematisches
+Hyperparameter-Suchverfahren (z.\,B. Grid- oder Bayes'sche Suche).
+Es ist daher nicht auszuschließen, dass eine andere
+Parametrisierung zu abweichenden Konvergenzeigenschaften oder sogar
+zu einem anderen erlernten Verhalten (z.\,B. einer anderen
+Ausprägung des Smog-Schilds) geführt hätte. Die in Abschnitt~4.4
+durchgeführte Sensitivitätsanalyse deckt zwar die Robustheit
+gegenüber Störungen der Systemschwellenwerte ab, nicht jedoch die
+Sensitivität des Trainingsergebnisses gegenüber den
+Hyperparametern selbst.
+
+Schließlich beruht die Bewertung des Systemzustands -- und damit die
+Zielgröße, gegen die der Agent optimiert -- auf der von Vester
+festgelegten Balance-Formel des Spiels Ökolopoly. Diese Formel ist
+eine normative, im Spieldesign verankerte Setzung und keine empirisch
+hergeleitete Kennzahl gesellschaftlichen Erfolgs. Jede quantitative
+Aussage dieser Arbeit ist folglich relativ zu dieser spezifischen
+Zieldefinition zu interpretieren; eine andere plausible Gewichtung
+der acht Lebensbereiche könnte zu einer abweichenden optimalen
+Strategie führen, ohne dass eine der beiden Bewertungen methodisch
+falsch wäre.
+
+Zusammenfassend zeigt die Diskussion, dass Ökolopoly unter der
+gewählten Zieldefinition erfolgreich optimiert werden kann. Das
+Erreichen des mathematischen Optimums zeigt, dass der Agent die
+relevanten Regeln und Dynamiken des Spiels internalisiert und in
+seiner Strategie abgebildet hat. Die Ergebnisse besitzen daher eine
+hohe Aussagekraft innerhalb des Modells Ökolopoly. Ihre
+Übertragbarkeit auf reale Systeme bleibt jedoch durch die
+Modellannahmen, die begrenzte Anzahl betrachteter Lebensbereiche,
+die statische Abbildung der Beziehungen und die normative
+Zieldefinition eingeschränkt. Für zukünftige Arbeiten ergibt sich
+daraus insbesondere die Notwendigkeit, die Modellstruktur empirisch
+zu validieren, zusätzliche Lebensbereiche und externe Einflüsse zu
+berücksichtigen und die Optimierungsmethoden an die steigende
+Komplexität des Modells anzupassen.
+
+% ============================================================
+% TODO (vor Abgabe): Fazit-Text ist Claude-Code-Entwurf (C3) -- vor Abgabe
+% in eigenen Worten der Gruppe uebernehmen/umformulieren, sonst stimmt die
+% Erklaerung zur KI-Nutzung (Abschnitt vor Literaturverzeichnis) nicht mehr.
+\section{Fazit und Ausblick}
+
+In dieser Ausarbeitung wurde gezeigt, wie ein komplexes,
+nicht-lineares Rückkopplungssystem (Ökolopoly) mithilfe eines
+dreischichtigen hybriden Reglers (EVO 13) stabilisiert werden kann.
+Im Folgenden werden die vier eingangs formulierten
+Forschungsleitfragen (Kapitel 1) einzeln beantwortet.
+
+\textbf{(1) Auflösung des Optimierungsparadoxons:} Das mathematische
+Paradoxon der originalen Stabilitätsberechnung, das einen verfrühten
+Spielabbruch mathematisch belohnte, wurde durch das Reward Shaping
+mittels Marathon-Bonus erfolgreich kompensiert. Der Agent erzielt
+dadurch eine 100\%ige Überlebensrate bis zur 30. Runde und konvergiert
+zuverlässig gegen das theoretische Optimum von $B = 15{,}7576$
+(Abschnitt~4.1), statt wie klassische Ansätze einen frühzeitigen
+Kollaps zu provozieren.
+
+\textbf{(2) Kopplung der Reglerschichten:} Die Verknüpfung von
+rekurrentem PPO-LSTM, regelbasiertem Shielding (Sovereign Guardian)
+und Monte Carlo Tree Search erreicht in allen getesteten
+Konfigurationen das sichere Erreichen des Rundenhorizonts auch unter
+stochastischen Störungen (Abschnitt~4.2).
+Das neuronale Netz liefert die intuitive Handlungstendenz, das
+Shielding verhindert irreversible Grenzwertverletzungen in Echtzeit,
+und MCTS löst die verbleibenden Entscheidungssituationen durch
+vorausschauende Pfadsuche auf. Es ist anzunehmen, dass erst das Zusammenspiel aller drei
+Schichten die beobachtete Robustheit ermöglicht; eine isolierte
+Ablationsstudie je Schicht bleibt zukünftigen Arbeiten vorbehalten.
+
+\textbf{(3) Kybernetische Strategien:} Das hybride System lernt zur
+Stabilisierung des Fließgleichgewichts insbesondere das
+charakteristische \emph{Smog-Schild} zur gezielten Drosselung des
+Bevölkerungswachstums über eine kontrollierte Verschmutzung der
+Umwelt (Abschnitt 4.3). Diese Strategie verhindert das Success Paradox,
+indem sie die Bevölkerungsdynamik antizipativ statt reaktiv steuert
+-- ein Verhalten, das innerhalb des Modells mathematisch optimal,
+gesellschaftlich jedoch nicht unmittelbar übertragbar ist.
+
+\textbf{(4) Modellgrenzen und Transferierbarkeit:} Wie in Kapitel 5
+diskutiert, ist die Aussagekraft der gefundenen Strategie auf das
+Modell Ökolopoly begrenzt. Die geringe Anzahl abgebildeter
+Lebensbereiche, die statisch modellierten Wechselwirkungen sowie das
+Fehlen externer Störgrößen (z.\,B. geopolitische Ereignisse)
+schränken die direkte Übertragbarkeit auf reale gesellschaftliche
+oder mechatronische Systeme ein. Das Modell eignet sich damit primär
+als didaktischer und methodischer Benchmark für hybride
+Reglerarchitekturen, nicht als Entscheidungsgrundlage für reale
+politische Steuerung.
+
+Für zukünftige Arbeiten empfiehlt sich die Erweiterung des
+diskreten Aktionsraums auf kontinuierliche Steuergrößen, um feinere
+Kompensationseffekte zu ermöglichen. Zudem sollte die
+Übertragbarkeit auf Multi-Agenten-Systeme (z.\,B. konkurrierende
+Nationalstaaten in einer globalen Simulation) untersucht werden, um
+die Resilienz des Reglers unter spieltheoretischen
+Konkurrenzbedingungen zu erproben.
+
+% ============================================================
+% TODO (vor Abgabe): "Umfang"-Bullet unten pruefen/anpassen, falls Fazit
+% und Methodik-/Datenkritik NICHT vollstaendig umformuliert werden (C1).
+\section*{Erklärung zur KI-Nutzung}
+\addcontentsline{toc}{section}{Erklärung zur KI-Nutzung}
+
+Gemäß dem Beschluss des Fakultätsrats der Fakultät für
+Maschinenwesen vom 29.07.2025 zur Nutzung von KI in
+wissenschaftlichen Arbeiten wird der Einsatz generativer KI-Werkzeuge
+im Rahmen dieser Arbeit wie folgt offengelegt:
+
+\begin{itemize}
+\item \textbf{Werkzeug:} Claude Code (Anthropic).
+\item \textbf{Zweck:} Unterstützung bei Formalia- und
+Sprachkorrekturen (Rechtschreibung, Zitierstil, genderneutrale
+Sprache, LaTeX-Formatierung und -Strukturierung) sowie bei der
+softwaretechnischen Umsetzung des EVO-13-Trainingscodes (Kapitel 3).
+\item \textbf{Umfang:} Die Nutzung erstreckte sich über alle
+Kapitel im Sinne formaler Korrekturen. Inhaltliche Aussagen,
+Interpretationen und Schlussfolgerungen wurden von den Autor:innen
+selbst erarbeitet und verantwortet; generierte Formulierungsvorschläge
+wurden durchgängig geprüft und bei Bedarf überarbeitet.
+\end{itemize}
+
+Die Verantwortung für Inhalte, Ergebnisse, Schlussfolgerungen sowie
+die korrekte Angabe der verwendeten Quellen liegt gemäß den
+Fakultätsrichtlinien ausschließlich bei den Autor:innen dieser
+Arbeit.
+
+% ============================================================
+\begin{thebibliography}{99}
+
+\bibitem{alshiekh2018} Alshiekh, M., Bloem, R., Ehlers, R.,
+Könighofer, B., Niekum, S., \& Topcu, U. (2018). Safe Reinforcement
+Learning Via Shielding. In \emph{Proceedings of the AAAI Conference
+on Artificial Intelligence}, 32(1), 2669--2678.
+
+\bibitem{ashby1956} Ashby, W. R. (1956). \emph{An Introduction to
+Cybernetics}. Chapman \& Hall.
+
+\bibitem{browne2012} Browne, C., Powley, E., Whitehouse, D.,
+Lucas, S., Cowling, P. I., Rohlfshagen, P., Tavener, S., Perez, D.,
+Samothrakis, S., \& Colton, S. (2012). A Survey of Monte Carlo Tree
+Search Methods. \emph{IEEE Transactions on Computational
+Intelligence and AI in Games}, 4(1), 1--43.
+
+\bibitem{conant1970} Conant, R. C., \& Ashby, W. R. (1970). Every
+good regulator of a system must be a model of that system.
+\emph{International Journal of Systems Science}, 1(2), 89--97.
+
+\bibitem{engelhardt2023} Engelhardt, R. C., Raycheva, R., Lange, M.,
+Wiskott, L., \& Konen, W. (2023). Ökolopoly: Case Study on Large
+Action Spaces in Reinforcement Learning. In \emph{International
+Conference on Machine Learning, Optimization, and Data Science} (LOD
+2023).
+
+\bibitem{hausknecht2015} Hausknecht, M., \& Stone, P. (2015). Deep
+Recurrent Q-Learning for Partially Observable MDPs. In
+\emph{Proceedings of the AAAI Conference on Artificial Intelligence}.
+
+\bibitem{hochreiter1997} Hochreiter, S., \& Schmidhuber, J. (1997).
+Long Short-Term Memory. \emph{Neural Computation}, 9(8), 1735--1780.
+
+\bibitem{kanervisto2020} Kanervisto, A., Scheller, C., \&
+Hautamäki, V. (2020). Action Space Shaping in Deep Reinforcement
+Learning. \emph{arXiv preprint arXiv:2004.00980}.
+
+\bibitem{konen2024} Konen, W., Engelhardt, R. C., Raycheva, R., Wiskott, L., \& Lange, M. (2024). Scaling DRL Agents in Serious Systemic Games. \emph{Technical Report}, TH Köln.
+
+\bibitem{schulman2017} Schulman, J., Wolski, F., Dhariwal, P.,
+Radford, A., \& Klimov, O. (2017). Proximal Policy Optimization
+Algorithms. \emph{arXiv preprint arXiv:1707.06347}.
+
+\bibitem{silver2018} Silver, D., Hubert, T., Schrittwieser, J., Antonoglou, I., Lai, M., Guez, A., Lanctot, M., Sifre, L., Kumaran, D., Graepel, T., Lillicrap, T., Simonyan, K., \& Hassabis, D. (2018). A general reinforcement learning algorithm that plays chess, shogi, and Go through self-play. \emph{Science}, 362(6419), 1140--1144.
+
+\bibitem{sutton2018} Sutton, R. S., \& Barto, A. G. (2018).
+\emph{Reinforcement Learning: An Introduction} (2nd ed.). MIT Press.
+
+\bibitem{vester1984} Vester, F. (1984). \emph{Ökolopoly: Ein
+kybernetisches Umweltspiel}. Ravensburger.
+
+\bibitem{vester1999} Vester, F. (1999). \emph{Die Kunst vernetzt zu
+denken: Ideen und Werkzeuge für einen neuen Umgang mit Komplexität}.
+dtv, München.
+
+\bibitem{vester2002} Vester, F. (2002). \emph{Das
+Sensitivitätsmodell}. Malik Management, St. Gallen.
+
+\end{thebibliography}
+
+\end{document}
