@@ -480,29 +480,26 @@ existiert ein fundamentaler Zielkonflikt (Optimierungsparadoxon) bei
 der Bestimmung des Systemstabilitäts-Scores (Balance $B$), dessen
 sensitivitätsanalytische Grundlagen sich auf das Sensitivitätsmodell
 von Vester (2002) zurückführen lassen. Nach
-Vesters Originalformel berechnet sich die Balance $B$ aus dem
-Politik-Wert $p$, der normierten Lebensqualität $N(Q)$ und der
-erreichten Rundenzahl $r$ (die Normierungsfunktion $N$ wird hier bewusst
-nicht mit $D$ bezeichnet, um Verwechslung mit der gleichnamigen
-Zustandsvariable Politik $D$ aus Abschnitt~2.1 zu vermeiden; aus
-demselben Grund wird der Politik-Wert der Balance-Formel hier mit $p$
-statt mit $D$ notiert):
+Vesters Originalformel berechnet sich die Balance $B$ aus der
+Lebensqualität $p$, dem Ertrag $D$, der Umweltbelastung $r$ und der
+erreichten Rundenzahl $t$:
 
 \[
-B = \frac{10 \cdot \left[p + 3 \cdot N(Q)\right]}{r + 3}
+B = \frac{10 \cdot \left[p + 3 \cdot D\right]}{t + 3 \cdot r}
 \]
 
-Da die Rundenzahl $r$ im Nenner steht, führt ein längeres Überleben
-(großes $r$) bei sonst gleichbleibendem Zähler systemisch zu einer
-sinkenden Balance. Für den vollständigen Zeithorizont $r = 30$
-ergibt sich der Nenner $r+3=33$. Da nach Vester (1984) der
-Politik-Wert $p$ Werte von $0$ bis $10$ und der normierte
-Lebensqualitätswert $N(Q)$ Werte von $0$ bis $14$ annimmt,
+Da die Rundenzahl $t$ im Nenner steht, führt ein längeres Überleben
+(großes $t$) bei sonst gleichbleibendem Zähler systemisch zu einer
+sinkenden Balance. Für den vollständigen Zeithorizont $t = 30$ und
+unter der Annahme der minimalen Umweltbelastung $r_{\min} = 1$
+ergibt sich der Nenner $30 + 3 \cdot 1 = 33$. Da nach Vesters
+Originalvorgaben die Lebensqualität $p$ Werte bis zu ihrem Maximum
+$p_{\max} = 10$ und der Ertrag $D$ Werte bis $D_{\max} = 14$ annimmt,
 berechnet sich das mathematisch maximal erreichbare Optimum zu
-$p_{\max} + 3 \cdot N_{\max} = 10 + 42 = 52$, also
+$p_{\max} + 3 \cdot D_{\max} = 10 + 42 = 52$, also
 $B_{\max} = \frac{520}{33} \approx 15{,}7576$. Es ergibt sich
 folgender paradoxer Trend: Bei konstant hohem Zähler sinkt $B$
-mit wachsendem $r$ monoton -- längeres Überleben senkt den Score.
+mit wachsendem $t$ monoton -- längeres Überleben senkt den Score.
 
 Ein vorzeitiger Systemkollaps (z.\,B. in Runde 10) führt rechnerisch
 zu einem höheren normierten Balance-Score als ein stabiler Zustand
