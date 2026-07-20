@@ -90,8 +90,8 @@ besten pro Seed gesicherten Peak-Checkpoints bei fünf von sechs
 Trainings-Seeds exakt gegen das nach Vesters Bilanzformel mathematisch
 maximal erreichbare Optimum der System-Balance von $B = 15{,}7576$
 ($\approx 15{,}76$) -- Überlebensrate und Balance-Optimum wurden also
-mit unterschiedlichen Checkpoint-Typen erzielt (siehe Abschnitt~4.1 und
-4.2).
+mit unterschiedlichen Checkpoint-Typen erzielt (siehe Abschnitt~\ref{subsec:konvergenz} und
+\ref{subsec:validierung}).
 
 \tableofcontents
 \listoffigures
@@ -99,7 +99,7 @@ mit unterschiedlichen Checkpoint-Typen erzielt (siehe Abschnitt~4.1 und
 \newpage
 
 % ============================================================
-\section{Einleitung}
+\section{Einleitung}\label{sec:einleitung}
 
 Komplexe gesellschaftliche und sozio-ökologische Systeme sind durch
 zahlreiche Wechselwirkungen und nicht-lineare Rückkopplungsschleifen
@@ -184,19 +184,19 @@ und inwiefern lassen sich diese Limitierungen konzeptionell auch auf
 technische/mechatronische Regelungssysteme übertragen?
 \end{enumerate}
 
-Die Arbeit ist wie folgt aufgebaut: Kapitel 2 beleuchtet den
+Die Arbeit ist wie folgt aufgebaut: Kapitel~\ref{sec:theorie} beleuchtet den
 theoretischen Hintergrund sowie den Stand der Technik der beteiligten
 Regelungs-, Optimierungs- und Deep-Reinforcement-Learning-Verfahren
-(DRL). In Kapitel 3 wird die
+(DRL). In Kapitel~\ref{sec:methodik} wird die
 dreischichtige Architektur des EVO-13-Systems detailliert
-dargestellt. Kapitel 4 präsentiert die Ergebnisse der
-Simulationsläufe sowie die Sensitivitätsanalysen. Kapitel 5
+dargestellt. Kapitel~\ref{sec:ergebnisse} präsentiert die Ergebnisse der
+Simulationsläufe sowie die Sensitivitätsanalysen. Kapitel~\ref{sec:reflexion}
 reflektiert kritisch die Methodik und die ethischen Implikationen der
-gelernten Strategien, während Kapitel 6 die Arbeit mit einem Fazit
+gelernten Strategien, während Kapitel~\ref{sec:fazit} die Arbeit mit einem Fazit
 und Ausblick abschließt.
 
 % ============================================================
-\section{Theoretischer Hintergrund \& Stand der Technik}
+\section{Theoretischer Hintergrund \& Stand der Technik}\label{sec:theorie}
 
 Das theoretische Fundament dieser Arbeit stützt sich auf die
 Biokybernetik nach Frederic Vester sowie die mathematische Modellierung
@@ -211,7 +211,7 @@ regelnden Systemstörungen entsprechen muss, um Stabilität zu
 ermöglichen. Dies stellt eine notwendige, jedoch keine hinreichende
 Bedingung für die Stabilität dar.
 
-\subsection{Das kybernetische Planspiel Ökolopoly (Vester)}
+\subsection{Das kybernetische Planspiel Ökolopoly (Vester)}\label{subsec:oekolopoly}
 
 Das kybernetische Brettspiel Ökolopoly wurde von Frederic Vester entwickelt. Eine erste Version entwarf Vester im Jahr 1976 im Rahmen des UNESCO-Berichts „Ballungsgebiete in der Krise“. Im Jahr 1984 wurde Ökolopoly anschließend gemeinsam mit dem Otto Maier Verlag Ravensburg als sogenannter „Papiercomputer“ veröffentlicht (Vester, 1984). Es dient als didaktisches Werkzeug, um zentrale Eigenschaften kybernetischer Systeme (Vernetzung, Rückkopplung, nichtlineare Systemreaktionen) verständlich und spielerisch erfahrbar zu machen.
 
@@ -221,7 +221,7 @@ Die Wechselwirkungen zwischen den Lebensbereichen werden durch insgesamt 14 Übe
 
 Das Spiel wird rundenbasiert gespielt (Verteilung der AP, Berechnung der Systemreaktion über die Übergangsfunktionen, Bestimmung der AP der Folgerunde mittels Ertragsfunktionen). Das Spielziel besteht darin, über einen Zeithorizont von 30 Runden ein stabiles Fließgleichgewicht mit möglichst hoher Lebensqualität aufrechtzuerhalten. Das Spiel endet vorzeitig negativ, wenn Lebensbereiche ihre minimalen oder maximalen Grenzwerte verletzen (z.\,B. extremer Smog oder ein politischer Zusammenbruch bei $D < -10$). Ein vorzeitiges positives Ende tritt ein, wenn der maximale Politikwert erreicht wird und damit eine neue Gesellschaftsform entsteht. In der Grundversion enthält das Spiel zudem stochastische Aktionskarten; in der vorliegenden Arbeit wird jedoch auf diese verzichtet, um den Spielverlauf deterministisch zu halten und Systemreaktionen eindeutig analysieren zu können.
 
-\subsection{Menschliche Baseline und das Success Paradoxon}
+\subsection{Menschliche Baseline und das Success Paradoxon}\label{subsec:baseline}
 
 Menschliche Spielende scheitern beim Steuern von Ökolopoly in der
 Regel frühzeitig. Eigene, nicht systematisch erhobene Beobachtungen
@@ -326,7 +326,7 @@ Score-Sicherung ein intentionales, verfrühtes Spielende
 länger als die menschliche Baseline von Jahr 10 bis 12, jedoch nicht
 aufgrund besseren Systemverständnisses, sondern als Artefakt der
 Score-optimierenden Fehlformulierung der Zielfunktion, siehe
-Abschnitt~3.2). Sie scheiterten an der temporalen Kredit-Zuweisung
+Abschnitt~\ref{subsec:paradoxon}). Sie scheiterten an der temporalen Kredit-Zuweisung
 über die vollen 30 Runden.
 
 \subsection{Deep Reinforcement Learning Algorithmen (PPO \& LSTM)}
@@ -442,7 +442,7 @@ Shielding für Sicherheitsgarantien) bildet die Grundlage der
 dreischichtigen Hybrid-Architektur EVO 13.
 
 % ============================================================
-\section{Methodik}
+\section{Methodik}\label{sec:methodik}
 
 Die Lösung kybernetischer Systeme mit hochgradig nichtlinearen,
 rekursiven Rückkopplungsschleifen erfordert Methoden, die sowohl die
@@ -452,7 +452,7 @@ berücksichtigen. Im Folgenden wird die Methodik zur Lösung des
 Ökolopoly-Systems beschrieben, die auf dem dreischichtigen hybriden
 Ansatz -- dem \emph{Sovereign Guardian}-System (EVO 13) -- basiert.
 
-\subsection{Problemdefinition \& Kybernetische Systemmodellierung}
+\subsection{Problemdefinition \& Kybernetische Systemmodellierung}\label{subsec:problem}
 
 Das kybernetische System \emph{Ökolopoly} wird als stochastischer,
 zeitdiskreter Markov-Entscheidungsprozess (MDP) mit einem
@@ -460,7 +460,7 @@ Zustandsraum $\mathcal{S} \in \mathbb{R}^8$ (Sanierung, Produktion, Aufklärung,
 Lebensqualität, Vermehrungsrate, Umweltbelastung, Bevölkerung und
 Politik) und einem diskreten Aktionsraum $\mathcal{A}$ modelliert (kalligrafisch
 $\mathcal{S}$/$\mathcal{A}$ zur Abgrenzung von den gleichnamigen Einzelgrößen
-Sanierung $S$ und Aufklärung $A$ aus Abschnitt~2.1). Die Dynamik
+Sanierung $S$ und Aufklärung $A$ aus Abschnitt~\ref{subsec:oekolopoly}). Die Dynamik
 des Systems folgt einer stark nicht-linearen Transitionsfunktion:
 
 \[
@@ -469,11 +469,11 @@ s_{t+1} = g(s_t, a_t)
 
 Hierbei bezeichnet $s_t \in \mathcal{S}$ den konkreten Systemzustand
 zum Zeitpunkt $t$ (kleingeschrieben, analog zur späteren Verwendung
-in $\pi_\theta(a|s)$, $V_\phi(s)$ und $R(s,a)$ in Abschnitt~3.3),
+in $\pi_\theta(a|s)$, $V_\phi(s)$ und $R(s,a)$ in Abschnitt~\ref{subsec:architektur}),
 während die kalligrafische Schreibweise $\mathcal{S}$ ausschließlich
 für den Zustandsraum selbst reserviert bleibt.
 
-\subsection{Das Ökolopoly-Optimierungsparadoxon \& Die Marathon-Bonus-Lösung}
+\subsection{Das Ökolopoly-Optimierungsparadoxon \& Die Marathon-Bonus-Lösung}\label{subsec:paradoxon}
 
 In der ursprünglichen mathematischen Formulierung des Spiels
 existiert ein fundamentaler Zielkonflikt (Optimierungsparadoxon) bei
@@ -484,7 +484,7 @@ Vesters Originalformel berechnet sich die Balance $B$ aus dem
 Politik-Wert $p$, der normierten Lebensqualität $N(Q)$ und der
 erreichten Rundenzahl $r$ (die Normierungsfunktion $N$ wird hier bewusst
 nicht mit $D$ bezeichnet, um Verwechslung mit der gleichnamigen
-Zustandsvariable Politik $D$ aus Abschnitt~2.1 zu vermeiden; aus
+Zustandsvariable Politik $D$ aus Abschnitt~\ref{subsec:oekolopoly} zu vermeiden; aus
 demselben Grund wird der Politik-Wert der Balance-Formel hier mit $p$
 statt mit $D$ notiert):
 
@@ -517,7 +517,7 @@ Paradoxons wird in EVO 13 eine modifizierte Belohnungsfunktion
 um einen diskreten, stufenförmigen Marathon-Bonus erweitert, der
 ausschließlich bei Erreichen des maximalen Zeithorizonts ($t = 30$)
 aktiv wird ($t$ bezeichnet hier den MDP-Zeitschritt aus
-Abschnitt~3.1; am Episodenende entspricht er der oben verwendeten
+Abschnitt~\ref{subsec:problem}; am Episodenende entspricht er der oben verwendeten
 finalen Rundenzahl $r$ der Balance-Formel):
 
 \[
@@ -531,9 +531,9 @@ durch den Sovereign Guardian (Schicht 2) erzwungen, sodass innerhalb
 des zulässigen Raums die Maximierung des Stabilitätsmaßes $B$ gelernt
 wird. Der beste pro Seed gesicherte Checkpoint erreicht bei diesem
 Reward-Design in der Mehrzahl der trainierten Seeds das theoretische
-Maximum von $B = 15{,}7576$ bei $r = 30$ (siehe Abschnitt~4.1).
+Maximum von $B = 15{,}7576$ bei $r = 30$ (siehe Abschnitt~\ref{subsec:konvergenz}).
 
-\subsection{Dreischichtige Hybrid-Architektur (EVO 13)}
+\subsection{Dreischichtige Hybrid-Architektur (EVO 13)}\label{subsec:architektur}
 
 Das Gesamtsystem zur Systemsteuerung ist hierarchisch in drei
 Funktionsebenen gegliedert. Der Zustandsvektor der
@@ -604,9 +604,9 @@ Blattevaluierung. Pfade, die laut Systemmodell zum Kollaps führen,
 werden mittels \emph{Action Pruning} abgeschnitten.
 
 % ============================================================
-\section{Ergebnisse \& Diskussion}
+\section{Ergebnisse \& Diskussion}\label{sec:ergebnisse}
 
-\subsection{Konvergenz zum kybernetischen Optimum}
+\subsection{Konvergenz zum kybernetischen Optimum}\label{subsec:konvergenz}
 
 Die Evaluation der implementierten Systemarchitektur zeigt anhand der
 Trainingskurven in Abbildung~\ref{fig:balance} eine gleichmäßige
@@ -615,7 +615,7 @@ Zusammenspiel der drei Regelschichten -- inklusive der
 MCTS-Pruning-Maske, die den Lösungsraum einschränkt -- trägt dazu
 bei, dass der PPO-Algorithmus nicht in den typischen Phasenraum des
 Systemkollapses gerät; eine isolierte Zuschreibung dieses Effekts auf
-eine einzelne Schicht wurde nicht untersucht (vgl. Abschnitt~5.1). Zur
+eine einzelne Schicht wurde nicht untersucht (vgl. Abschnitt~\ref{subsec:methodikkritik}). Zur
 Validierung wurden sechs
 unabhängige Trainingsläufe (Seeds 17, 31, 32, 33, 34, 42) evaluiert;
 für jeden Seed wurde der Checkpoint mit dem höchsten während des
@@ -654,11 +654,11 @@ theoretischen Optimum als Referenzlinie
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{evo13_balance_curves.png}
-\caption{Trainingskurven der verschiedenen Seeds über den Trainingsverlauf, zweigeteilt: oben Balance-Score (x-Achse: Trainingsschritte, y-Achse: Balance-Score $B$; gestrichelte Linie markiert das theoretische Optimum von $15{,}7576$), unten überlebte Runden $r$ (gestrichelte Linie markiert das Ziel von 30 Runden).}
+\caption{Trainingskurven der verschiedenen Seeds über den Trainingsverlauf, zweigeteilt: oben Balance-Score (x-Achse: Trainingsschritte, y-Achse: Balance-Score $B$; gestrichelte Linie markiert das theoretische Optimum von $15{,}7576$), unten überlebte Runden $r$ (x-Achse: Trainingsschritte, y-Achse: überlebte Runden $r$; gestrichelte Linie markiert das Ziel von 30 Runden). Die Kurven zeigen eine erfolgreiche Konvergenz als kybernetisches Resultat.}
 \label{fig:balance}
 \end{figure}
 
-\subsection{Robuste Validierung \& Störungsresilienz}
+\subsection{Robuste Validierung \& Störungsresilienz}\label{subsec:validierung}
 
 Zur deskriptiven Überprüfung der Konsistenz des Überlebens
 (unabhängig vom jeweils erreichten Balance-Optimum, ohne
@@ -669,13 +669,13 @@ speziell auf den Balance-Peak selektierten Checkpoint durchgeführt.
 Die 31 Umgebungen unterscheiden sich dabei in den Zufalls-Seeds für
 Environment-Reset und stochastische PPO-Aktionssampling/MCTS-Rollouts
 -- die im Spielregelwerk selbst deaktivierten Aktionskarten
-(Abschnitt~2.1) bleiben unverändert deaktiviert; die hier berichtete
+(Abschnitt~\ref{subsec:oekolopoly}) bleiben unverändert deaktiviert; die hier berichtete
 „Störungsresilienz" bezieht sich also auf Stochastizität der
 Agenten-Policy und der Trainingsinitialisierung, nicht auf
 Zufallsereignisse im Spielregelwerk selbst.
 \begin{itemize}
 \item \textbf{Durchschnittlich überlebte Runden:} $30{,}00$ (Varianz $\sigma^2 = 0{,}00$)
-\item \textbf{Durchschnittlicher finaler Politik-Score:} $26{,}00$ % TODO (vor Abgabe): Wert liegt oberhalb des in Abschnitt~3.2 definierten Politik-Wertebereichs $p \in [0,10]$ -- gegen Eval-Skript verifizieren, ob hier eine andere (unnormierte) Politik-Groesse gemeint ist.
+\item \textbf{Durchschnittlicher finaler Politik-Score:} $26{,}00$ % TODO (vor Abgabe): Wert liegt oberhalb des in Abschnitt~\ref{subsec:paradoxon} definierten Politik-Wertebereichs $p \in [0,10]$ -- gegen Eval-Skript verifizieren, ob hier eine andere (unnormierte) Politik-Groesse gemeint ist.
 \item \textbf{Durchschnittliche System-Balance:} $10{,}61$ (Varianz $\sigma^2 = 0{,}00$)
 \end{itemize}
 
@@ -691,7 +691,7 @@ Die verschwindend geringe Varianz der überlebten Runden deutet darauf
 hin, dass das Überleben bis Runde 30 für den hier getesteten,
 nicht speziell selektierten Checkpoint eine robuste Eigenschaft der
 dreischichtigen Architektur ist -- ein Vergleich mehrerer unterschiedlicher
-Checkpoints steht jedoch noch aus (vgl. Methodikkritik in Abschnitt~5.1).
+Checkpoints steht jedoch noch aus (vgl. Methodikkritik in Abschnitt~\ref{subsec:methodikkritik}).
 Selbst unter
 der hier untersuchten Stochastizität in Policy-Sampling und
 Trainingsinitialisierung erreicht die Kopplung aus reaktivem Guardian und prädiktiver MCTS in
@@ -704,15 +704,15 @@ Peak-Checkpoints zeigen, dass das System bei entsprechender
 Checkpoint-Wahl das mathematische Maximum von $B = 15{,}7576$
 erreicht, ohne die Überlebensgarantie zu verlieren.
 
-\subsection{Phasenraumanalyse und Trajektorien}
+\subsection{Phasenraumanalyse und Trajektorien}\label{subsec:phasenraum}
 
 Die zeitliche Entwicklung der Systemvariablen veranschaulicht die
 Leistungsfähigkeit der Shielding-Methodik. Ohne Sicherheitsinterventionsschicht
-würde nach der in Abschnitt~2.2 beschriebenen Dynamik des Success Paradox
+würde nach der in Abschnitt~\ref{subsec:baseline} beschriebenen Dynamik des Success Paradox
 ein exponentieller Bevölkerungsanstieg mit Kollaps um Runde 12 zu erwarten
-sein (analog zur menschlichen Baseline, Abschnitt~2.2); eine eigene
+sein (analog zur menschlichen Baseline, Abschnitt~\ref{subsec:baseline}); eine eigene
 isolierte Ablationsstudie ohne Sicherheitsschicht wurde jedoch nicht
-durchgeführt (vgl. Methodikkritik in Abschnitt~5.1).
+durchgeführt (vgl. Methodikkritik in Abschnitt~\ref{subsec:methodikkritik}).
 Die in Abbildung~\ref{fig:subplots} dargestellten Teilplots
 verdeutlichen die getrennte Dynamik der Teilsysteme: In Subplot A
 wird die Lebensqualität stabilisiert, während Subplot B zeigt, dass
@@ -722,7 +722,7 @@ die Umweltbelastung gezielt kontrolliert gedrosselt wird
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{oekolopoly_trajectory_subplots.png}
-\caption{Verlauf der Systemvariablen über 30 Runden, aufgeteilt nach Subsystemen: (A) Sanierung, Aufklärung/Bildung und Lebensqualität $Q$, (B) Produktion, Umweltbelastung $U$ und Politik, (C) Bevölkerung $B_{\text{pop}}$ und Vermehrungsrate.}
+\caption{Verlauf der Systemvariablen über 30 Runden (x-Achse: Zeit in Runden, y-Achse: Variablenwerte), aufgeteilt nach Subsystemen: (A) Sanierung, Aufklärung/Bildung und Lebensqualität $Q$, (B) Produktion, Umweltbelastung $U$ und Politik, (C) Bevölkerung $B_{\text{pop}}$ und Vermehrungsrate. Das System lernt den sogenannten Smog-Effekt (Smog-Schild) zur Kontrolle des Bevölkerungswachstums als zentrale kybernetische Strategie.}
 \label{fig:subplots}
 \end{figure}
 
@@ -739,7 +739,7 @@ kritischer Grenzen verhindern.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{oekolopoly_action_allocation.png}
-\caption{Dynamische Verteilung der Aktionspunkte über den 30-Runden-Simulationshorizont: Initial erfolgt eine starke Aufklärungs- und Bildungsinvestition, danach dominiert durchgehend die Produktions-Allokation als Basisinvestition, ergänzt durch eine Stabilisierung von Sanierungs- und Lebensqualitätsmaßnahmen.}
+\caption{Dynamische Verteilung der Aktionspunkte über den 30-Runden-Simulationshorizont (x-Achse: Simulationsrunden, y-Achse: allokierte Aktionspunkte): Initial erfolgt eine starke Aufklärungs- und Bildungsinvestition, danach dominiert durchgehend die Produktions-Allokation als Basisinvestition, ergänzt durch eine Stabilisierung von Sanierungs- und Lebensqualitätsmaßnahmen.}
 \label{fig:allocation}
 \end{figure}
 
@@ -755,11 +755,11 @@ MCTS-Suche und des reaktiven Wächters unterstreicht.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\textwidth]{oekolopoly_phase_space.png}
-\caption{Phasenraum-Attraktor der Bevölkerung im Verhältnis zur Umweltbelastung. Dargestellt ist der Übergang vom instabilen Startzustand zu einem stabilen, geschlossenen Grenzzyklus.}
+\caption{Phasenraum-Attraktor der Bevölkerung (y-Achse) im Verhältnis zur Umweltbelastung (x-Achse). Dargestellt ist der Übergang vom instabilen Startzustand zu einem stabilen, geschlossenen Grenzzyklus (stable limit cycle) als wesentliches kybernetisches Resultat.}
 \label{fig:phase}
 \end{figure}
 
-\subsection{Sensitivitätsanalyse der Systemschwellenwerte}
+\subsection{Sensitivitätsanalyse der Systemschwellenwerte}\label{subsec:sensitivitaet}
 
 Um die optimale Konfiguration der Schwellenwerte des \emph{Sovereign
 Guardians} zu bestimmen, wurde eine Sensitivitätsanalyse
@@ -822,10 +822,10 @@ getesteten Szenarien unterstreicht.
 \subsection{Synthese: Rückbezug auf die Forschungsleitfragen}
 
 Zusammenfassend lassen sich die in diesem Kapitel berichteten
-Befunde direkt auf die ersten drei der vier eingangs in Kapitel 1
+Befunde direkt auf die ersten drei der vier eingangs in Kapitel~\ref{sec:einleitung}
 formulierten Forschungsleitfragen beziehen; die vierte Frage nach
-Modellgrenzen und Transferierbarkeit wird gesondert in Kapitel 5
-behandelt. Die Konvergenzanalyse (Abschnitt 4.1)
+Modellgrenzen und Transferierbarkeit wird gesondert in Kapitel~\ref{sec:reflexion}
+behandelt. Die Konvergenzanalyse (Abschnitt~\ref{subsec:konvergenz})
 beantwortet die erste Frage empirisch: Der stufenförmige
 Marathon-Bonus löst das mathematische Optimierungsparadoxon der
 System-Balance auf, sodass die selektierten Peak-Checkpoints bei
@@ -833,14 +833,14 @@ fünf von sechs Seeds exakt gegen das nach Vesters Formel maximal
 erreichbare Optimum von $B = 15{,}7576$ konvergieren, statt einen
 verfrühten Kollaps zu provozieren. Die zweite Forschungsfrage nach
 der Zuverlässigkeit der Schicht-Kopplung unter Schocks wird durch
-die robuste 31-Seed-Überlebensvalidierung (Abschnitt 4.2) sowie die
-Sensitivitätsanalyse (Abschnitt 4.4) beantwortet: Die Kombination
+die robuste 31-Seed-Überlebensvalidierung (Abschnitt~\ref{subsec:validierung}) sowie die
+Sensitivitätsanalyse (Abschnitt~\ref{subsec:sensitivitaet}) beantwortet: Die Kombination
 aus Sovereign Guardian und MCTS-Pfadsuche erreicht über stark
 variierende Zufallsseeds und Schwellenwertkonfigurationen hinweg
 eine empirische Überlebensrate von 100\,\% bis Runde 30 bei einer
 Varianz von $\sigma^2 = 0{,}00$ in den erreichten Runden. Die dritte Forschungsfrage nach den erlernten
 kybernetischen Stabilisierungsstrategien wird schließlich durch die
-Phasenraum- und Trajektorienanalyse (Abschnitt 4.3) illustriert: Der
+Phasenraum- und Trajektorienanalyse (Abschnitt~\ref{subsec:phasenraum}) illustriert: Der
 Agent stabilisiert das Fließgleichgewicht des Systems durch eine
 gezielte, zeitlich gestaffelte Aktionspunkt-Allokation -- von
 initialer Bildungsinvestition hin zu Sanierungs- und
@@ -850,17 +850,17 @@ kontrollierte Drosselung der Umweltbelastung abfängt. Insgesamt
 bestätigen die Ergebnisse damit, dass die dreischichtige
 Hybrid-Architektur EVO 13 die ersten drei der vier eingangs
 gestellten Forschungsfragen konsistent und empirisch belastbar
-beantwortet; die vierte Frage wird in Kapitel 5 aufgegriffen.
+beantwortet; die vierte Frage wird in Kapitel~\ref{sec:reflexion} aufgegriffen.
 
 % ============================================================
-\section{Kritische Reflexion}
+\section{Kritische Reflexion}\label{sec:reflexion}
 
 Ziel dieser Arbeit war es, zu untersuchen, ob das von Frederic
 Vester entwickelte Spiel Ökolopoly auf Grundlage einer zuvor
 definierten Zielsetzung optimiert werden kann. Im Rahmen der
 gewählten Zieldefinition konnte das mathematische Optimum unter den
-gezielt selektierten Peak-Checkpoints erreicht werden (siehe Abschnitt~4.1
-sowie die Einschränkungen zur Checkpoint-Auswahl in Abschnitt~5.1).
+gezielt selektierten Peak-Checkpoints erreicht werden (siehe Abschnitt~\ref{subsec:konvergenz}
+sowie die Einschränkungen zur Checkpoint-Auswahl in Abschnitt~\ref{subsec:methodikkritik}).
 Dabei wurde nicht die isolierte Optimierung einzelner
 Lebensbereiche verfolgt, sondern eine Optimierung des
 Gesamtsystems. Der Agent berücksichtigte somit die Wechselwirkungen
@@ -997,14 +997,14 @@ reale Systeme zu erlauben.
 
 % TODO (vor Abgabe): Abschnitt ist Claude-Code-Entwurf (C4) -- vor Abgabe
 % in eigenen Worten der Gruppe uebernehmen/umformulieren, siehe Hinweis oben.
-\subsection{Methodik- und Datenkritik}
+\subsection{Methodik- und Datenkritik}\label{subsec:methodikkritik}
 
 Neben der inhaltlichen Aussagekraft der gefundenen Strategie ist auch
 die methodische Belastbarkeit der zugrunde liegenden Trainings- und
 Validierungsdaten kritisch zu betrachten. Das berichtete
-Balance-Optimum von $B = 15{,}7576$ (Abschnitt~4.1) wird zwar von fünf
+Balance-Optimum von $B = 15{,}7576$ (Abschnitt~\ref{subsec:konvergenz}) wird zwar von fünf
 der sechs getesteten Trainingsseeds erreicht (Tabelle~\ref{tab:seeds}),
-die Robustheitsprüfung mit hoher Überlebensrate in Abschnitt~4.2 stützt
+die Robustheitsprüfung mit hoher Überlebensrate in Abschnitt~\ref{subsec:validierung} stützt
 sich jedoch auf einen einzelnen, nicht speziell selektierten
 Checkpoint über 31 Störszenarien -- und erreicht dabei mit
 $B \approx 10{,}61$ einen deutlich niedrigeren Wert als das
@@ -1026,7 +1026,7 @@ Hyperparameter-Suchverfahren (z.\,B. Grid- oder Bayes'sche Suche).
 Es ist daher nicht auszuschließen, dass eine andere
 Parametrisierung zu abweichenden Konvergenzeigenschaften oder sogar
 zu einem anderen erlernten Verhalten (z.\,B. einer anderen
-Ausprägung des Smog-Schilds) geführt hätte. Die in Abschnitt~4.4
+Ausprägung des Smog-Schilds) geführt hätte. Die in Abschnitt~\ref{subsec:sensitivitaet}
 durchgeführte Sensitivitätsanalyse deckt zwar die Robustheit
 gegenüber Störungen der Systemschwellenwerte ab, nicht jedoch die
 Sensitivität des Trainingsergebnisses gegenüber den
@@ -1062,13 +1062,13 @@ Komplexität des Modells anzupassen.
 % TODO (vor Abgabe): Fazit-Text ist Claude-Code-Entwurf (C3) -- vor Abgabe
 % in eigenen Worten der Gruppe uebernehmen/umformulieren, sonst stimmt die
 % Erklaerung zur KI-Nutzung (Abschnitt vor Literaturverzeichnis) nicht mehr.
-\section{Fazit und Ausblick}
+\section{Fazit und Ausblick}\label{sec:fazit}
 
 In dieser Ausarbeitung wurde gezeigt, wie ein komplexes,
 nicht-lineares Rückkopplungssystem (Ökolopoly) mithilfe eines
 dreischichtigen hybriden Reglers (EVO 13) stabilisiert werden kann.
 Im Folgenden werden die vier eingangs formulierten
-Forschungsleitfragen (Kapitel 1) einzeln beantwortet.
+Forschungsleitfragen (Kapitel~\ref{sec:einleitung}) einzeln beantwortet.
 
 \textbf{(1) Auflösung des Optimierungsparadoxons:} Das mathematische
 Paradoxon der originalen Stabilitätsberechnung, das einen verfrühten
@@ -1076,14 +1076,14 @@ Spielabbruch mathematisch belohnte, wurde durch das Reward Shaping
 mittels Marathon-Bonus erfolgreich kompensiert. Der Agent erzielt
 dadurch eine 100\%ige Überlebensrate bis zur 30. Runde und konvergiert
 zuverlässig gegen das theoretische Optimum von $B = 15{,}7576$
-(Abschnitt~4.1), statt wie klassische Ansätze einen frühzeitigen
+(Abschnitt~\ref{subsec:konvergenz}), statt wie klassische Ansätze einen frühzeitigen
 Kollaps zu provozieren.
 
 \textbf{(2) Kopplung der Reglerschichten:} Die Verknüpfung von
 rekurrentem PPO-LSTM, regelbasiertem Shielding (Sovereign Guardian)
 und Monte Carlo Tree Search erreicht in allen getesteten
 Konfigurationen das sichere Erreichen des Rundenhorizonts auch unter
-stochastischen Störungen (Abschnitt~4.2).
+stochastischen Störungen (Abschnitt~\ref{subsec:validierung}).
 Das neuronale Netz liefert die intuitive Handlungstendenz, das
 Shielding verhindert irreversible Grenzwertverletzungen in Echtzeit,
 und MCTS löst die verbleibenden Entscheidungssituationen durch
@@ -1095,12 +1095,12 @@ Ablationsstudie je Schicht bleibt zukünftigen Arbeiten vorbehalten.
 Stabilisierung des Fließgleichgewichts insbesondere das
 charakteristische \emph{Smog-Schild} zur gezielten Drosselung des
 Bevölkerungswachstums über eine kontrollierte Verschmutzung der
-Umwelt (Abschnitt 4.3). Diese Strategie verhindert das Success Paradox,
+Umwelt (Abschnitt~\ref{subsec:phasenraum}). Diese Strategie verhindert das Success Paradox,
 indem sie die Bevölkerungsdynamik antizipativ statt reaktiv steuert
 -- ein Verhalten, das innerhalb des Modells mathematisch optimal,
 gesellschaftlich jedoch nicht unmittelbar übertragbar ist.
 
-\textbf{(4) Modellgrenzen und Transferierbarkeit:} Wie in Kapitel 5
+\textbf{(4) Modellgrenzen und Transferierbarkeit:} Wie in Kapitel~\ref{sec:reflexion}
 diskutiert, ist die Aussagekraft der gefundenen Strategie auf das
 Modell Ökolopoly begrenzt. Die geringe Anzahl abgebildeter
 Lebensbereiche, die statisch modellierten Wechselwirkungen sowie das
@@ -1135,7 +1135,7 @@ im Rahmen dieser Arbeit wie folgt offengelegt:
 \item \textbf{Zweck:} Unterstützung bei Formalia- und
 Sprachkorrekturen (Rechtschreibung, Zitierstil, genderneutrale
 Sprache, LaTeX-Formatierung und -Strukturierung) sowie bei der
-softwaretechnischen Umsetzung des EVO-13-Trainingscodes (Kapitel 3).
+softwaretechnischen Umsetzung des EVO-13-Trainingscodes (Kapitel~\ref{sec:methodik}).
 \item \textbf{Umfang:} Die Nutzung erstreckte sich über alle
 Kapitel im Sinne formaler Korrekturen. Inhaltliche Aussagen,
 Interpretationen und Schlussfolgerungen wurden von den Autor:innen
