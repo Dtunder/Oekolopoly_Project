@@ -1,0 +1,72 @@
+\relax
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\catcode `"\active
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\babel@aux{ngerman}{}
+\@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Einleitung}{4}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Theoretischer Hintergrund \& Stand der Technik}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Das kybernetische Planspiel Ökolopoly (Vester)}{5}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Menschliche Baseline und das Success Paradoxon}{6}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Grundlagen des Reinforcement Learnings}{7}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Die Agent-Environment-Interaktion in einem Markov-Entscheidungsprozess (nach Sutton \& Barto, 2018).}}{7}{figure.1}\protected@file@percent }
+\newlabel{fig:rl-loop}{{1}{7}{Die Agent-Environment-Interaktion in einem Markov-Entscheidungsprozess (nach Sutton \& Barto, 2018)}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Implementierung als Gymnasium-Umgebung und Wrapper-Konzepte}{8}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Deep Reinforcement Learning Algorithmen (PPO \& LSTM)}{8}{subsection.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Aufbau einer LSTM-Zelle mit Forget-, Input- und Output-Gate (nach Hochreiter \& Schmidhuber, 1997).}}{9}{figure.2}\protected@file@percent }
+\newlabel{fig:lstm}{{2}{9}{Aufbau einer LSTM-Zelle mit Forget-, Input- und Output-Gate (nach Hochreiter \& Schmidhuber, 1997)}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Monte Carlo Tree Search (MCTS)}{10}{subsection.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Safe Reinforcement Learning \& Shielding (Guardian)}{10}{subsection.2.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methodik}{10}{section.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Die vier Phasen der Monte Carlo Tree Search: Selection, Expansion, Simulation, Backpropagation (nach Browne et al., 2012).}}{11}{figure.3}\protected@file@percent }
+\newlabel{fig:mcts}{{3}{11}{Die vier Phasen der Monte Carlo Tree Search: Selection, Expansion, Simulation, Backpropagation (nach Browne et al., 2012)}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Architektur des Shielding-Ansatzes: Das Shield prüft die vom Agenten vorgeschlagene Aktion und ersetzt sie bei Bedarf durch eine sichere Aktion (nach Alshiekh et al., 2018).}}{12}{figure.4}\protected@file@percent }
+\newlabel{fig:shield}{{4}{12}{Architektur des Shielding-Ansatzes: Das Shield prüft die vom Agenten vorgeschlagene Aktion und ersetzt sie bei Bedarf durch eine sichere Aktion (nach Alshiekh et al., 2018)}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Problemdefinition \& Kybernetische Systemmodellierung}{13}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Das Ökolopoly-Optimierungsparadoxon \& Die Marathon-Bonus-Lösung}{13}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Dreischichtige Hybrid-Architektur (EVO 13)}{14}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Schematischer Signalfluss des dreischichtigen EVO-13 Regelsystems.}}{14}{figure.5}\protected@file@percent }
+\newlabel{fig:architektur}{{5}{14}{Schematischer Signalfluss des dreischichtigen EVO-13 Regelsystems}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Ergebnisse \& Diskussion}{15}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Konvergenz zum kybernetischen Optimum}{15}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Konvergenz der System-Balance über 6 Trainings-Seeds (Peak-Checkpoint pro Seed)}}{16}{table.1}\protected@file@percent }
+\newlabel{tab:seeds}{{1}{16}{Konvergenz der System-Balance über 6 Trainings-Seeds (Peak-Checkpoint pro Seed)}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Trainingskurven der verschiedenen Seeds über den Trainingsverlauf, zweigeteilt: oben Balance-Score (x-Achse: Trainingsschritte, y-Achse: Balance-Score $B$; gestrichelte Linie markiert das theoretische Optimum von $15{,}7576$), unten überlebte Runden $r$ (gestrichelte Linie markiert das Ziel von 30 Runden).}}{16}{figure.6}\protected@file@percent }
+\newlabel{fig:balance}{{6}{16}{Trainingskurven der verschiedenen Seeds über den Trainingsverlauf, zweigeteilt: oben Balance-Score (x-Achse: Trainingsschritte, y-Achse: Balance-Score $B$; gestrichelte Linie markiert das theoretische Optimum von $15{,}7576$), unten überlebte Runden $r$ (gestrichelte Linie markiert das Ziel von 30 Runden)}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Robuste Validierung \& Störungsresilienz}{17}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Phasenraumanalyse, Trajektorien und Explainable AI (XAI)}{17}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Verlauf der Systemvariablen über 30 Runden, aufgeteilt nach Subsystemen: (A) Sanierung, Aufklärung/Bildung und Lebensqualität $Q$, (B) Produktion, Umweltbelastung $U$ und Politik, (C) Bevölkerung $B_{\text  {pop}}$ und Vermehrungsrate.}}{18}{figure.7}\protected@file@percent }
+\newlabel{fig:subplots}{{7}{18}{Verlauf der Systemvariablen über 30 Runden, aufgeteilt nach Subsystemen: (A) Sanierung, Aufklärung/Bildung und Lebensqualität $Q$, (B) Produktion, Umweltbelastung $U$ und Politik, (C) Bevölkerung $B_{\text {pop}}$ und Vermehrungsrate}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Dynamische Verteilung der Aktionspunkte über den 30-Runden-Simulationshorizont: Initial erfolgt eine starke Aufklärungs- und Bildungsinvestition, danach dominiert durchgehend die Produktions-Allokation als Basisinvestition, ergänzt durch eine Stabilisierung von Sanierungs- und Lebensqualitätsmaßnahmen.}}{19}{figure.8}\protected@file@percent }
+\newlabel{fig:allocation}{{8}{19}{Dynamische Verteilung der Aktionspunkte über den 30-Runden-Simulationshorizont: Initial erfolgt eine starke Aufklärungs- und Bildungsinvestition, danach dominiert durchgehend die Produktions-Allokation als Basisinvestition, ergänzt durch eine Stabilisierung von Sanierungs- und Lebensqualitätsmaßnahmen}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Phasenraum-Attraktor der Bevölkerung im Verhältnis zur Umweltbelastung. Dargestellt ist der Übergang vom instabilen Startzustand zu einem stabilen, geschlossenen Grenzzyklus.}}{20}{figure.9}\protected@file@percent }
+\newlabel{fig:phase}{{9}{20}{Phasenraum-Attraktor der Bevölkerung im Verhältnis zur Umweltbelastung. Dargestellt ist der Übergang vom instabilen Startzustand zu einem stabilen, geschlossenen Grenzzyklus}{figure.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Sensitivitätsanalyse der Systemschwellenwerte}{21}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Parameter-Sweep der Sovereign-Guardian-Schwellenwerte (Mittelwerte über $N = 31$ stochastische Simulationsläufe je Konfiguration).}}{21}{table.2}\protected@file@percent }
+\newlabel{tab:sweep}{{2}{21}{Parameter-Sweep der Sovereign-Guardian-Schwellenwerte (Mittelwerte über $N = 31$ stochastische Simulationsläufe je Konfiguration)}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Synthese: Rückbezug auf die Forschungsleitfragen}{22}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Kritische Reflexion}{22}{section.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Kontinuierliche Verbesserungsschleife zwischen Modellweiterentwicklung, Weiterentwicklung der Optimierungsmethoden, Ableitung realweltlicher Schlussfolgerungen und erneuter Validierung des Modells. Quelle: Eigene Darstellung.}}{25}{figure.10}\protected@file@percent }
+\newlabel{fig:loop}{{10}{25}{Kontinuierliche Verbesserungsschleife zwischen Modellweiterentwicklung, Weiterentwicklung der Optimierungsmethoden, Ableitung realweltlicher Schlussfolgerungen und erneuter Validierung des Modells. Quelle: Eigene Darstellung}{figure.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Methodik- und Datenkritik}{26}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Fazit und Ausblick}{27}{section.6}\protected@file@percent }
+\bibcite{alshiekh2018}{1}
+\bibcite{ashby1956}{2}
+\bibcite{browne2012}{3}
+\bibcite{conant1970}{4}
+\bibcite{engelhardt2023}{5}
+\bibcite{hausknecht2015}{6}
+\bibcite{hochreiter1997}{7}
+\bibcite{kanervisto2020}{8}
+\bibcite{konen2024}{9}
+\@writefile{toc}{\contentsline {section}{Erklärung zur KI-Nutzung}{28}{section*.5}\protected@file@percent }
+\bibcite{schulman2017}{10}
+\bibcite{silver2018}{11}
+\bibcite{sutton2018}{12}
+\bibcite{vester1984}{13}
+\bibcite{vester1999}{14}
+\bibcite{vester2002}{15}
+\gdef \@abspage@last{30}
