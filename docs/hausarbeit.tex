@@ -292,8 +292,8 @@ Um das Planspiel einer mathematischen Optimierung zugänglich zu
 machen, überführten Engelhardt, Konen et al. das Brettspiel unter
 dem Namen \texttt{OekoEnv} in eine standardisierte OpenAI Gym
 (Gymnasium) Simulationsumgebung (Engelhardt et al., 2023). Der
-Zustandsraum wird als Vektor $\mathcal{S} \in \mathbb{R}^8$ (bzw. inklusive
-Hilfsvariablen als $\mathcal{S} \in \mathbb{R}^{10}$) abgebildet. Der
+Zustandsraum wird als Vektor $S \in \mathbb{R}^8$ (bzw. inklusive
+Hilfsvariablen als $S \in \mathbb{R}^{10}$) abgebildet. Der
 Aktionsraum umfasst die Allokation der Aktionspunkte auf die
 steuerbaren Lebensbereiche. Dies führt auf ein hochgradig komplexes
 Optimierungsproblem: Durch die freien Kombinationsmöglichkeiten der
@@ -454,24 +454,13 @@ Ansatz -- dem \emph{Sovereign Guardian}-System (EVO 13) -- basiert.
 
 \subsection{Problemdefinition \& Kybernetische Systemmodellierung}
 
-Das kybernetische System \emph{Ökolopoly} wird als stochastischer,
-zeitdiskreter Markov-Entscheidungsprozess (MDP) mit einem
-Zustandsraum $\mathcal{S} \in \mathbb{R}^8$ (Sanierung, Produktion, Aufklärung,
-Lebensqualität, Vermehrungsrate, Umweltbelastung, Bevölkerung und
-Politik) und einem diskreten Aktionsraum $\mathcal{A}$ modelliert (kalligrafisch
-$\mathcal{S}$/$\mathcal{A}$ zur Abgrenzung von den gleichnamigen Einzelgrößen
-Sanierung $S$ und Aufklärung $A$ aus Abschnitt~2.1). Die Dynamik
-des Systems folgt einer stark nicht-linearen Transitionsfunktion:
+Das kybernetische System \emph{Ökolopoly} wird aufgrund der in Abschnitt~2.5 diskutierten Zeitverzögerungen als Partially Observable Markov Decision Process (POMDP) modelliert. Um der partiellen Beobachtbarkeit entgegenzuwirken, wird das System als history-augmented POMDP aufgefasst, bei dem das rekurrente PPO-Netzwerk (LSTM) Historien vergangener Beobachtungen nutzt, um den verborgenen Markov-Zustand zu approximieren. Das System besitzt einen Zustandsraum $S \in \mathbb{R}^8$ (Sanierung, Produktion, Aufklärung, Lebensqualität, Vermehrungsrate, Umweltbelastung, Bevölkerung und Politik) und einen diskreten Aktionsraum $A$. Die Dynamik des Systems folgt einer stark nicht-linearen Transitionsfunktion:
 
 \[
 s_{t+1} = g(s_t, a_t)
 \]
 
-Hierbei bezeichnet $s_t \in \mathcal{S}$ den konkreten Systemzustand
-zum Zeitpunkt $t$ (kleingeschrieben, analog zur späteren Verwendung
-in $\pi_\theta(a|s)$, $V_\phi(s)$ und $R(s,a)$ in Abschnitt~3.3),
-während die kalligrafische Schreibweise $\mathcal{S}$ ausschließlich
-für den Zustandsraum selbst reserviert bleibt.
+Hierbei bezeichnet $s_t \in S$ den konkreten Systemzustand zum Zeitpunkt $t$ (kleingeschrieben, analog zur späteren Verwendung in $\pi_\theta(a_t|s_t)$, $V_\phi(s_t)$ und $R(s_t, a_t)$ in Abschnitt~3.3).
 
 \subsection{Das Ökolopoly-Optimierungsparadoxon \& Die Marathon-Bonus-Lösung}
 
@@ -513,7 +502,7 @@ ungünstiger Ratenverzögerungen zu entgehen.
 
 \textbf{Die EVO-13-Lösung: Marathon-Bonus.} Zur Behebung dieses
 Paradoxons wird in EVO 13 eine modifizierte Belohnungsfunktion
-(Reward Shaping) implementiert. Die Reward-Zuweisung $R(s, a)$ wird
+(Reward Shaping) implementiert. Die Reward-Zuweisung $R(s_t, a_t)$ wird
 um einen diskreten, stufenförmigen Marathon-Bonus erweitert, der
 ausschließlich bei Erreichen des maximalen Zeithorizonts ($t = 30$)
 aktiv wird ($t$ bezeichnet hier den MDP-Zeitschritt aus
@@ -521,7 +510,7 @@ Abschnitt~3.1; am Episodenende entspricht er der oben verwendeten
 finalen Rundenzahl $r$ der Balance-Formel):
 
 \[
-R_{\text{mod}}(s, a) = R_{\text{standard}}(s, a) + \mathbb{I}(t = 30) \cdot (50 + 5 \cdot B)
+R_{\text{mod}}(s_t, a_t) = R_{\text{standard}}(s_t, a_t) + \mathbb{I}(t = 30) \cdot (50 + 5 \cdot B)
 \]
 
 Hierbei ist $\mathbb{I}$ die Indikatorfunktion. Dieser
@@ -577,7 +566,7 @@ der auf dem Proximal Policy Optimization (PPO) Algorithmus basiert.
 Um die nicht-Markovschen Eigenschaften des Systems zu beherrschen,
 wird eine rekurrente Schicht (Long Short-Term Memory, LSTM)
 integriert. Das Netzwerk fungiert als heuristische Policy-Funktion
-$\pi_\theta(a|s)$ und als Value-Funktion $V_\phi(s)$ zur
+$\pi_\theta(a_t|s_t)$ und als Value-Funktion $V_\phi(s_t)$ zur
 Zustandsbewertung.
 
 \textbf{Schicht 2: Reaktive Absicherung (Sovereign Guardian /
