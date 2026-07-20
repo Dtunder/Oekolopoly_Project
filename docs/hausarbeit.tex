@@ -203,13 +203,18 @@ Biokybernetik nach Frederic Vester sowie die mathematische Modellierung
 von Entscheidungsprozessen mittels Deep Reinforcement Learning. Im
 Gegensatz zu linearen Steuerungen, die auf die Maximierung einzelner
 Zielgrößen abzielen, verlangt das kybernetische System Kybernetien die
-Aufrechterhaltung eines dynamischen Fließgleichgewichts. Dies entspricht
-dem Ashby'schen Gesetz der erforderlichen Varietät (Ashby, 1956),
-welches besagt, dass die Varietät des Reglers (die Anzahl seiner
-unterscheidbaren Steueraktionen) mindestens der Varietät der zu
-regelnden Systemstörungen entsprechen muss, um Stabilität zu
-ermöglichen. Dies stellt eine notwendige, jedoch keine hinreichende
-Bedingung für die Stabilität dar.
+Aufrechterhaltung eines dynamischen Fließgleichgewichts. Dies wird durch
+das Ashby'sche Gesetz der erforderlichen Varietät (Ashby, 1956) beschrieben.
+Hierbei ist zwingend zwischen \emph{Varietät} und \emph{Komplexität} zu
+unterscheiden: Während Komplexität die strukturelle Dichte und die Art der
+Vernetzung beschreibt, ist die Varietät $V$ mathematisch präzise als die
+Anzahl der möglichen, unterscheidbaren Zustände eines Systems (bzw. als
+deren Informationsgehalt $\log_2(V)$) definiert. Ashby postuliert, dass
+die Varietät des Reglers mindestens so groß sein muss wie die Varietät der
+auf das System einwirkenden Störungen ($V_{\text{Regler}} \ge V_{\text{Störung}}$),
+um Stabilität zu ermöglichen. Diese Bedingung ist jedoch lediglich
+notwendig, aber nicht hinreichend: Der Regler muss über das nötige Repertoire
+verfügen, diese Aktionen jedoch auch korrekt und zielgerichtet anwenden.
 
 \subsection{Das kybernetische Planspiel Ökolopoly (Vester)}
 
@@ -886,11 +891,15 @@ die gemäß der definierten Zielgröße als optimal bewertet werden.
 Nach dem Good-Regulator-Theorem von Conant und Ashby muss jeder
 Regulator, der ein System maximal erfolgreich und effizient
 reguliert, ein Modell dieses Systems besitzen bzw. mit diesem in
-einem geeigneten Sinn isomorph sein (Conant \& Ashby, 1970). Vor
+einem geeigneten Sinn isomorph sein (Conant \& Ashby, 1970).
+Mathematisch und konzeptionell bedeutet diese Isomorphie, dass die internen
+Zustände und die Übergangsabbildungen des Reglers die Dynamik des zu steuernden
+Systems exakt widerspiegeln müssen. Vor
 diesem Hintergrund lässt sich die optimale Performanz vorsichtig so
 interpretieren, dass der Agent zumindest die für die gewählte,
 reward-geshapte Zielgröße relevanten Regeln und Dynamiken von Ökolopoly
-hinreichend genau gelernt hat, um sie im Sinne des Theorems in seiner
+hinreichend genau gelernt hat, um sie im Sinne des Theorems -- also durch
+eine strukturtreue Abbildung der Systemdynamik -- in seiner
 Policy abzubilden. Da das mathematische Optimum zumindest unter
 selektierten Checkpoints erreicht wurde, liegt eine zentrale
 Begrenzung der Aussagekraft nicht allein in der Optimierungsleistung
@@ -953,18 +962,17 @@ ließe sich die Modellgüte potenziell erhöhen, wodurch auch die
 Aussagekraft der Optimierung zunehmen würde.
 
 Eine solche Weiterentwicklung des Modells hätte jedoch zur Folge,
-dass die Komplexität des zu regulierenden Systems steigt. Nach
-dem Ashby'schen Gesetz der erforderlichen Varietät (Law of Requisite
-Variety) kann die Varietät eines Systems nur durch eine entsprechend
-hohe Varietät des Reglers kontrolliert werden (Ashby, 1956). Übertragen auf die Optimierung von Ökolopoly
-bedeutet dies, dass eine realitätsnähere und damit komplexere
-Modellierung auch höhere Anforderungen an den Agenten und die
-verwendeten Optimierungsmethoden stellt. Wird das Modell erweitert,
-muss folglich auch die Leistungsfähigkeit des Agenten entsprechend
-mitwachsen. Dieser Zusammenhang lässt sich, wie in
+dass zunächst die strukturelle Komplexität (Anzahl der Variablen und deren
+Vernetzungsgrad) des zu regulierenden Systems steigt. Dies führt in der Regel
+dazu, dass die Varietät des Systems -- also der Zustandsraum -- exponentiell
+anwächst. Nach dem Ashby'schen Gesetz der erforderlichen Varietät (Law of Requisite
+Variety) kann die Varietät eines Systems jedoch nur durch eine entsprechend
+hohe Varietät des Reglers kontrolliert werden (Ashby, 1956). Übertragen auf die
+Optimierung von Ökolopoly bedeutet dies: Da die Regler-Varietät eine notwendige Bedingung für Stabilität ist, muss die Architektur und der Aktionsraum des Agenten (seine Varietät) zwingend mitskalieren.
+Dieser Zusammenhang lässt sich, wie in
 Abbildung~\ref{fig:loop} dargestellt, als kontinuierliche
 Verbesserungsschleife verstehen: Das Modell wird weiterentwickelt,
-darauf aufbauend müssen die Optimierungsmethoden angepasst werden,
+darauf aufbauend müssen die Optimierungsmethoden (und damit die Repräsentationsfähigkeit des Agenten) angepasst werden,
 anschließend können neue Schlussfolgerungen gezogen und anhand
 realer Daten überprüft werden. Die daraus gewonnenen Erkenntnisse
 können wiederum zur Verbesserung des Modells genutzt werden.
@@ -976,12 +984,13 @@ können wiederum zur Verbesserung des Modells genutzt werden.
 \label{fig:loop}
 \end{figure}
 
-Mit dieser Herangehensweise sind jedoch mehrere Herausforderungen
+Mit dieser Herangehensweise sind jedoch erhebliche Skalierungsherausforderungen
 verbunden. Die praktische Beherrschbarkeit einer Weiterentwicklung
-bleibt dabei durch das bereits genannte Ashby'sche Gesetz begrenzt.
-Unklar bleibt daher, bis zu welchem
-Grad das Modell realitätsnäher und damit komplexer gestaltet werden
-kann, sodass die Optimierung selbst nicht mehr möglich wird.
+bleibt durch das Ashby'sche Gesetz limitiert: Da der Zustandsraum des Systems bei
+steigender Komplexität typischerweise exponentiell wächst, muss der Regler eine
+ebenso exponentiell wachsende Varietät aufweisen. Unklar bleibt daher, bis zu
+welchem Grad das Modell realitätsnäher gestaltet werden
+kann, bevor der Curse of Dimensionality die Optimierung praktisch unmöglich macht.
 Zwar verbessern sich Agenten, Rechenleistung und
 Optimierungsverfahren durch Fortschritte in Hardware und Forschung
 kontinuierlich, dennoch kann die Komplexität realer
