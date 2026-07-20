@@ -59,8 +59,21 @@ Gezielte Prüfung auf unklare Formulierungen, Anglizismen ohne Not, Passiv-Häuf
 ## Alter 67-Befund-Hub — Abgleich abgeschlossen
 Beim Abgleich gegen den aktuellen `hausarbeit.tex`-Stand bestätigt: M1, M2, O2, O4/M4 (Vester), M5 (Browne), M3 (NMCTS-Begriff nicht mehr vorhanden), N1 (vier Forschungsleitfragen korrekt), N3 (alle Labels referenziert), O5 waren bereits durch Runde 1-3 abgedeckt oder sind gegenstandslos. Details siehe [[OFFENE_PUNKTE]] Abschnitt "Geprüft und als bereits erledigt eingestuft". Rohdaten-Archiv, nicht mehr aktiv gepflegt: [Hub](file:///G:/Meine%20Ablage/Antigravity/Oekolopoly_Hausarbeit_Review_Hub.md), [68 Einzelnotizen](file:///G:/Meine%20Ablage/Antigravity/Oekolopoly_Project/docs/obsidian_hausarbeit/).
 
+## Fixes aus Runde 16 (Hervorhebungen von Fachbegriffen)
+Details siehe [[16_Findings_Runde16]].
+
+| Fund | Kurzbeschreibung | Status | Kategorie | Maßnahme |
+|---|---|---|---|---|
+| 1 | `Marathon-Bonus` bei erster Nennung (Z. 80) nicht hervorgehoben | ✅ Fixed | Formatierungskonsistenz | Z. 80 um `\emph{}` ergänzt |
+| 2 | `Guardian` bei erster Nennung (Z. 83) nicht hervorgehoben | ✅ Fixed | Formatierungskonsistenz | Z. 83 um `\emph{}` ergänzt |
+| 3 | `Sovereign Guardian` bei erster Nennung (Z. 173) nicht hervorgehoben | ✅ Fixed | Formatierungskonsistenz | Z. 173 um `\emph{}` ergänzt |
+| 4 | `Sovereign Guardian` in späteren Nennungen mit `\emph{}` | ✅ Fixed | Formatierungskonsistenz | Überflüssige `\emph{}` aus Z. 435, 453, 764 entfernt |
+| 5 | `Guardian` in späterer Nennung (Z. 585) mit `\emph{}` | ✅ Fixed | Formatierungskonsistenz | Z. 585 bereinigt |
+| 6 | `Success Paradox` in späterer Nennung (Z. 233) mit `\emph{}` | ✅ Fixed | Formatierungskonsistenz | Z. 233 bereinigt |
+| 7 | `Smog-Schild` in späteren Nennungen mit `\emph{}` | ✅ Fixed | Formatierungskonsistenz | Überflüssige `\emph{}` aus Z. 929, 1096 entfernt |
+
 ## Gesamtzahl (dedupliziert, ohne Doppelzählung)
-- **64** Fixes aus Runde 1-15 (von 93 Funden, plus 1 Nachtrag aus Runde 12/13 in Runde 14 nachgeholt; Runde 15: 0 neue Funde)
+- **74** Fixes aus Runde 1-16 (Runde 16 brachte 10 Formatierungsfixes)
 - **22** bewusst offen gelassen (Runde 1-6 + R12-#5 + R14-#3, teils Team-Aufgabe, teils Stilfrage; die beiden Verifikations-Vorbehalte aus Runde 3 wurden in Runde 6 aufgelöst)
 - **2** verworfen (Runde 1, Verify-Pass)
 - **67 Hub-Rohbefunde:** vollständig gegen obige Fixes abgeglichen, keine zusätzlichen Fixes nötig — 5 wirklich neue kosmetische Punkte identifiziert (siehe [[OFFENE_PUNKTE]])

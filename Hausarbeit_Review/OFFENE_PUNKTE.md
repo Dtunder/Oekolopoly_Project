@@ -5,6 +5,8 @@ status: active
 last_updated: 2026-07-20
 ---
 
+*Runde 16 ([[16_Findings_Runde16]]) hat 10 Abweichungen bei der Hervorhebung von Fachbegriffen identifiziert und alle direkt gefixt, um durchgängig die "First Mention Only"-Regel anzuwenden. Keine neuen offenen Punkte aus Runde 16.*
+
 *Runde 15 ([[15_Findings_Runde15]]) hat 0 neue Punkte identifiziert (Dezimaltrennzeichen-Konsistenz & Kapitel-/Abschnitts-Überschriften-Hierarchie) — alle Zahlenwerte im Fließtext nutzen bereits die korrekte deutsche `{,}`-Schreibweise, alle `\d.\d`-Grep-Treffer sind Abschnittsverweise/Daten/Technikparameter; die Gliederung (24 Überschriften) hat keinen Ebenensprung und keine gemischte Groß-/Kleinschreibungs-Konvention. Keine neuen offenen Punkte aus Runde 15.*
 
 *Runde 14 ([[14_Findings_Runde14]]) hat 3 neue Punkte identifiziert (Fußnoten-Vollständigkeit/Reihenfolge & Synonym-Konsistenz von Fachbegriffen), 2 davon direkt gefixt: `TUNER_ENV_LOW`-Definition "Umweltqualität" → "Umweltbelastung" (weitere übersehene Stelle desselben Runde-12-Musters), "Stabilitätswerte" → "Balance-Score" (einmaliges Synonym im selben Satzblock). Die Fußnoten-Dimension ergab strukturell 0 Funde, da das Dokument keine `\footnote{}`-Anweisungen enthält. Ein Punkt (uneinheitliche Seed-Schreibweise "Trainings-Seed"/"Trainingsseeds"/"Zufallsseeds") ist unten als R14-#3 in der Kosmetisch-Liste ergänzt. Zusätzlich wurde als Nachtrag aus Runde 12/13 die bekannte "Umweltqualität"-Stelle in der Synthese-Subsection (Abschnitt 4.5) gefixt — zählt nicht als neuer Rundenfund.*
