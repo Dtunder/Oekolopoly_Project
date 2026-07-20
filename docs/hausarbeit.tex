@@ -77,10 +77,10 @@ konventionelle Reinforcement-Learning-Agenten aufgrund des
 systemimmanenten mathematischen Optimierungsparadoxons verfrühte
 Systemkollapse provozieren, löst EVO 13 diesen Zielkonflikt durch ein
 gezielt auf das Optimierungsparadoxon zugeschnittenes Reward Shaping
-mittels eines Marathon-Bonus. Die dreischichtige
+mittels eines \emph{Marathon-Bonus}. Die dreischichtige
 Reglerarchitektur verknüpft ein rekurrentes PPO-LSTM-Netzwerk für die
 zeitverzögerte Trendintuition mit einem regelbasierten Sovereign
-Guardian (Shielding) zur Kollapsvermeidung und einer Monte Carlo Tree
+\emph{Guardian} (Shielding) zur Kollapsvermeidung und einer Monte Carlo Tree
 Search (MCTS) zur vorausschauenden Online-Pfadoptimierung. In
 systematischen Benchmarks erreicht ein regulärer, nicht speziell
 selektierter Checkpoint eine 100\%ige Überlebensrate bis zum
@@ -170,7 +170,7 @@ mathematische Paradoxon der Systemstabilität durch Reward Shaping
 provozieren?
 \item \textbf{Kopplung der Reglerschichten:} Inwiefern erreicht
 die Verknüpfung von rekurrentem PPO-LSTM, regelbasiertem Shielding
-(Sovereign Guardian) und Monte Carlo Tree Search (MCTS) das sichere
+(\emph{Sovereign Guardian}) und Monte Carlo Tree Search (MCTS) das sichere
 Erreichen des Rundenhorizonts unter Stochastizität in Policy-Sampling
 und Trainingsinitialisierung (bei deterministischem Spielregelwerk)?
 \item \textbf{Kybernetische Strategien:} Welche Steuerungsstrategien
@@ -230,7 +230,7 @@ Akteure meist um Jahr 10 bis 12 einen Systemkollaps provozieren; die
 kritischen Schwellenwerte selbst sind dabei Engelhardt et al. (2023)
 entnommen. Dies liegt an
 der stark kontraintuitiven Natur nicht-linearer Rückkopplungen. Ein
-typisches Phänomen ist das sogenannte \emph{Success Paradox} (auch
+typisches Phänomen ist das sogenannte Success Paradox (auch
 \emph{Quality of Life Overload} genannt): Die spielende Person
 investiert stark in Sanierung und Lebensqualität, was die
 Lebensbedingungen verbessert. Dies führt jedoch zu einer
@@ -432,8 +432,8 @@ Das Shield überwacht die ausgewählten Aktionen und gleicht sie mit
 vordefinierten Sicherheitsregeln ab. Verstoßen sie gegen diese,
 werden sie durch sichere Varianten ersetzt. Während sich Action
 Masking ausschließlich auf physikalische Spielregeln konzentriert,
-ergänzt Shielding (in unserer Architektur der \emph{Sovereign
-Guardian}) diese um heuristische Sicherheitsgrenzen zur reaktiven
+ergänzt Shielding (in unserer Architektur der Sovereign
+Guardian) diese um heuristische Sicherheitsgrenzen zur reaktiven
 Absicherung des Fließgleichgewichts.
 
 Die Kombination dieser Verfahren (PPO für die Policy, LSTM für
@@ -450,7 +450,7 @@ langfristige Systemstabilität sicherstellen als auch die
 strukturellen Eigenheiten des diskreten Zustandsraums
 berücksichtigen. Im Folgenden wird die Methodik zur Lösung des
 Ökolopoly-Systems beschrieben, die auf dem dreischichtigen hybriden
-Ansatz -- dem \emph{Sovereign Guardian}-System (EVO 13) -- basiert.
+Ansatz -- dem Sovereign Guardian-System (EVO 13) -- basiert.
 
 \subsection{Problemdefinition \& Kybernetische Systemmodellierung}
 
@@ -582,7 +582,7 @@ Zustandsbewertung.
 
 \textbf{Schicht 2: Reaktive Absicherung (Sovereign Guardian /
 Shielding).} Da neuronale Netze keine harten Sicherheitsgarantien
-bieten, filtert ein regelbasierter \emph{Guardian} die
+bieten, filtert ein regelbasierter Guardian die
 Aktionskandidaten. Er und die nachgeschalteten Mechanismen
 implementieren zwei wesentliche regelbasierte Sicherheitsfunktionen:
 \begin{itemize}
@@ -761,8 +761,8 @@ MCTS-Suche und des reaktiven Wächters unterstreicht.
 
 \subsection{Sensitivitätsanalyse der Systemschwellenwerte}
 
-Um die optimale Konfiguration der Schwellenwerte des \emph{Sovereign
-Guardians} zu bestimmen, wurde eine Sensitivitätsanalyse
+Um die optimale Konfiguration der Schwellenwerte des Sovereign
+Guardians zu bestimmen, wurde eine Sensitivitätsanalyse
 (Raster-Suche / Grid Sweep) über drei Kernvariablen durchgeführt:
 \texttt{TUNER\_QOL\_TARGET} (Zielwert der Lebensqualität),
 \texttt{TUNER\_ENV\_LOW} (kritischer Schwellenwert der
@@ -926,7 +926,7 @@ objektivierbar ist und je nach normativer Perspektive
 unterschiedlich bewertet werden kann.
 
 Ein konkretes Beispiel für diese Problematik zeigt sich in der von
-EVO 13 gelernten Strategie des \emph{Smog-Schilds}: Um einen Kollaps
+EVO 13 gelernten Strategie des Smog-Schilds: Um einen Kollaps
 durch Überbevölkerung zu verhindern, drosselt der Agent die
 Lebensqualität gezielt durch eine kontrollierte Verschmutzung der
 Umwelt über die Produktion. Innerhalb des Modells ist dies eine
@@ -1093,7 +1093,7 @@ Ablationsstudie je Schicht bleibt zukünftigen Arbeiten vorbehalten.
 
 \textbf{(3) Kybernetische Strategien:} Das hybride System lernt zur
 Stabilisierung des Fließgleichgewichts insbesondere das
-charakteristische \emph{Smog-Schild} zur gezielten Drosselung des
+charakteristische Smog-Schild zur gezielten Drosselung des
 Bevölkerungswachstums über eine kontrollierte Verschmutzung der
 Umwelt (Abschnitt 4.3). Diese Strategie verhindert das Success Paradox,
 indem sie die Bevölkerungsdynamik antizipativ statt reaktiv steuert

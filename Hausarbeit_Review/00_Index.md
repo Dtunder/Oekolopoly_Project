@@ -10,6 +10,8 @@ last_updated: 2026-07-20
 
 Zentrale Anlaufstelle für alle Korrektur-Durchgänge der Hausarbeit. Verlinkt aus [[Oekolopoly]].
 
+Runde 16 (Konsistenz von Hervorhebungen bei Fachbegriffen) hat **10 Fixes** ergeben. Die Begriffe Guardian, Marathon-Bonus, Success Paradox, Sovereign Guardian und Smog-Schild wurden im LaTeX-Code standardisiert. Es gilt nun durchgängig die Regel: Die Begriffe werden ausschließlich bei ihrer ersten Erwähnung im Fließtext mit `\emph{}` hervorgehoben. Folglich wurden fehlende Tags bei Erstnennungen ergänzt und überflüssige Tags bei späteren Nennungen entfernt. Black Sky Shield und Alchemist Burn wiesen keine Inkonsistenzen auf. Details: [[16_Findings_Runde16]].
+
 Runde 15 (Dezimaltrennzeichen-Konsistenz & Kapitel-/Abschnitts-Überschriften-Hierarchie)
 hat **0 neue Funde** ergeben — alle 40 `\d.\d`-Grep-Treffer im Dokument sind
 Abschnittsverweise, Datumsangaben, LaTeX-Technikparameter oder arXiv-IDs,
