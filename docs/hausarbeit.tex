@@ -479,30 +479,32 @@ In der ursprünglichen mathematischen Formulierung des Spiels
 existiert ein fundamentaler Zielkonflikt (Optimierungsparadoxon) bei
 der Bestimmung des Systemstabilitäts-Scores (Balance $B$), dessen
 sensitivitätsanalytische Grundlagen sich auf das Sensitivitätsmodell
-von Vester (2002) zurückführen lassen. Nach
-Vesters Originalformel berechnet sich die Balance $B$ aus dem
-Politik-Wert $p$, der normierten Lebensqualität $N(Q)$ und der
-erreichten Rundenzahl $r$ (die Normierungsfunktion $N$ wird hier bewusst
-nicht mit $D$ bezeichnet, um Verwechslung mit der gleichnamigen
-Zustandsvariable Politik $D$ aus Abschnitt~2.1 zu vermeiden; aus
-demselben Grund wird der Politik-Wert der Balance-Formel hier mit $p$
-statt mit $D$ notiert):
+von Vester (2002) zurückführen lassen. Nach Vesters Originalrichtlinien berechnet sich die theoretische
+System-Balance $B$ aus der Lebensqualität $p$, dem Ertrag $D$ und der
+Umweltbelastung $r$:
 
 \[
-B = \frac{10 \cdot \left[p + 3 \cdot N(Q)\right]}{r + 3}
+B = \frac{10 \cdot \left[p + 3 \cdot D\right]}{r + 32}
 \]
 
-Da die Rundenzahl $r$ im Nenner steht, führt ein längeres Überleben
-(großes $r$) bei sonst gleichbleibendem Zähler systemisch zu einer
-sinkenden Balance. Für den vollständigen Zeithorizont $r = 30$
-ergibt sich der Nenner $r+3=33$. Da nach Vester (1984) der
-Politik-Wert $p$ Werte von $0$ bis $10$ und der normierte
-Lebensqualitätswert $N(Q)$ Werte von $0$ bis $14$ annimmt,
-berechnet sich das mathematisch maximal erreichbare Optimum zu
-$p_{\max} + 3 \cdot N_{\max} = 10 + 42 = 52$, also
-$B_{\max} = \frac{520}{33} \approx 15{,}7576$. Es ergibt sich
-folgender paradoxer Trend: Bei konstant hohem Zähler sinkt $B$
-mit wachsendem $r$ monoton -- längeres Überleben senkt den Score.
+Da nach Vester (1984) die Lebensqualität $p$ Werte bis maximal $p_{\max} = 10$
+und der Ertrag $D$ Werte bis maximal $D_{\max} = 14$ annimmt, während die
+Umweltbelastung $r$ im besten Fall ein Minimum von $r_{\min} = 1$ erreicht,
+berechnet sich das mathematisch maximal erreichbare Optimum zu:
+
+\[
+B_{\max} = \frac{10 \cdot \left[10 + 3 \cdot 14\right]}{1 + 32} = \frac{520}{33} \approx 15{,}7576
+\]
+
+In der vorliegenden Implementierung als Gymnasium-Umgebung (vgl. Abschnitt~3.1)
+wurde die Berechnung der Balance jedoch in abgewandelter Form mit der
+Zustandsvariable Politik, der normierten Lebensqualität $N(Q)$ und der
+erreichten Rundenzahl $t$ umgesetzt. Da diese Variablen funktional im Zähler
+und Nenner die exakt gleiche mathematische Rolle spielen, konvergiert das theoretische Optimum
+für $t=30$ Runden (Nenner $30+3=33$) ebenfalls gegen $15{,}7576$. Durch die Ersetzung
+der Umweltbelastung im Nenner durch die Rundenzahl ergibt sich in der Umgebung jedoch folgender
+paradoxer Trend: Bei konstant hohem Zähler sinkt $B$
+mit wachsendem $t$ monoton -- längeres Überleben senkt den Score.
 
 Ein vorzeitiger Systemkollaps (z.\,B. in Runde 10) führt rechnerisch
 zu einem höheren normierten Balance-Score als ein stabiler Zustand
